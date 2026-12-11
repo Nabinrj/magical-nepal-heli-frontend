@@ -5,10 +5,10 @@ import { useState } from "react";
 import { ArrowUpRight, Menu, MountainSnow, X } from "lucide-react";
 
 const navigation = [
-  { label: "Experiences", href: "#experiences" },
-  { label: "Destinations", href: "#destinations" },
-  { label: "The aircraft", href: "#aircraft" },
-  { label: "Our approach", href: "#approach" },
+  { label: "Experiences", href: "/experiences" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "The aircraft", href: "/#aircraft" },
+  { label: "Our approach", href: "/about" },
 ];
 
 export default function SiteHeader() {
@@ -37,7 +37,7 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <a className="header-cta" href="#enquiry">
+        <a className="header-cta" href="/#enquiry">
           Plan your journey <ArrowUpRight size={16} />
         </a>
 
@@ -64,7 +64,7 @@ export default function SiteHeader() {
               {item.label}
             </a>
           ))}
-          <a className="mobile-nav-cta" href="#enquiry" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
+          <a className="mobile-nav-cta" href="/#enquiry" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
             Plan your journey <ArrowUpRight size={16} />
           </a>
         </nav>
