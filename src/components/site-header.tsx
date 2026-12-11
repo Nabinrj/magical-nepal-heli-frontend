@@ -32,15 +32,15 @@ export default function SiteHeader() {
 
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href}>
+            <Link key={item.href} href={item.href}>
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a className="header-cta" href="/#enquiry">
+        <Link className="header-cta" href="/#enquiry">
           Plan your journey <ArrowUpRight size={16} />
-        </a>
+        </Link>
 
         <button
           className="mobile-menu-button"
@@ -61,13 +61,13 @@ export default function SiteHeader() {
       >
         <nav aria-label="Mobile navigation">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
+            <Link key={item.href} href={item.href} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a className="mobile-nav-cta" href="/#enquiry" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
+          <Link className="mobile-nav-cta" href="/#enquiry" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
             Plan your journey <ArrowUpRight size={16} />
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
