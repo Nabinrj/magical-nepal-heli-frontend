@@ -41,8 +41,8 @@ export const regions: Region[] = [
     description:
       "An evocative Himalayan valley framed by rugged ridgelines. Contact the team to confirm whether a suitable flight experience is offered.",
     image:
-      "https://images.unsplash.com/photo-1604153352266-ac3a5fc876a5?auto=format&fit=crop&w=1600&q=85",
-    imageAlt: "Snow-capped Himalayan mountain range under a deep blue sky",
+      "https://images.unsplash.com/photo-1713670959165-00d5a93c41cd?auto=format&fit=crop&w=1600&q=85",
+    imageAlt: "Snowy Himalayan peaks in the Langtang Valley",
     imageCredit: "Unsplash",
     focalPoint: "50% 54%",
   },
