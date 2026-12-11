@@ -8,7 +8,8 @@ const navigation = [
   { label: "Experiences", href: "/experiences" },
   { label: "Destinations", href: "/destinations" },
   { label: "The aircraft", href: "/#aircraft" },
-  { label: "Our approach", href: "/about" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "About", href: "/about" },
 ];
 
 export default function SiteHeader() {
