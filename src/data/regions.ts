@@ -1,4 +1,5 @@
 export type Region = {
+  slug: string;
   name: string;
   eyebrow: string;
   description: string;
@@ -10,6 +11,7 @@ export type Region = {
 
 export const regions: Region[] = [
   {
+    slug: "everest-region",
     name: "Everest Region",
     eyebrow: "Eastern Himalayas",
     description:
@@ -21,6 +23,7 @@ export const regions: Region[] = [
     focalPoint: "50% 48%",
   },
   {
+    slug: "annapurna-region",
     name: "Annapurna Region",
     eyebrow: "Central Himalayas",
     description:
@@ -32,6 +35,7 @@ export const regions: Region[] = [
     focalPoint: "48% 50%",
   },
   {
+    slug: "langtang-region",
     name: "Langtang Region",
     eyebrow: "North of Kathmandu",
     description:
