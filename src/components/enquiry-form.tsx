@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Info } from "lucide-react";
 
 type FormState = "idle" | "preview";
