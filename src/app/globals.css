@@ -23,8 +23,8 @@
   --color-ivory: var(--ivory);
   --color-glacier: var(--glacier);
   --color-amber: var(--amber);
-  --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-sans: "Manrope", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 * {
