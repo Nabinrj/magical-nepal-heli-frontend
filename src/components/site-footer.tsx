@@ -26,12 +26,14 @@ export default function SiteFooter() {
           <a href="/experiences">Experiences</a>
           <a href="/destinations">Destinations</a>
           <a href="/#aircraft">Aircraft visualisation</a>
+          <a href="/gallery">Gallery</a>
         </div>
 
         <div className="footer-column">
           <span className="footer-label">Information</span>
           <a href="/about">Our approach</a>
-          <a href="/#enquiry">Enquiries</a>
+          <a href="/faq">FAQs</a>
+          <a href="/contact">Contact</a>
           <span className="footer-muted">Contact details to be confirmed</span>
         </div>
 
