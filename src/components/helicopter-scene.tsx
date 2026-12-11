@@ -3,8 +3,9 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useRef } from "react";
 import type { Group } from "three";
+import { useReducedMotion } from "motion/react";
 
-function HelicopterModel() {
+function HelicopterModel({ reducedMotion }: { reducedMotion: boolean }) {
   const aircraft = useRef<Group>(null);
   const mainRotor = useRef<Group>(null);
   const tailRotor = useRef<Group>(null);
@@ -12,11 +13,13 @@ function HelicopterModel() {
   useFrame(({ clock }) => {
     const time = clock.getElapsedTime();
 
-    if (mainRotor.current) mainRotor.current.rotation.y = time * 12;
-    if (tailRotor.current) tailRotor.current.rotation.x = time * 12;
-    if (aircraft.current) {
-      aircraft.current.position.y = Math.sin(time * 1.1) * 0.075;
-      aircraft.current.rotation.z = Math.sin(time * 0.48) * 0.018;
+    if (!reducedMotion) {
+      if (mainRotor.current) mainRotor.current.rotation.y = time * 12;
+      if (tailRotor.current) tailRotor.current.rotation.x = time * 12;
+      if (aircraft.current) {
+        aircraft.current.position.y = Math.sin(time * 1.1) * 0.075;
+        aircraft.current.rotation.z = Math.sin(time * 0.48) * 0.018;
+      }
     }
   });
 
@@ -132,8 +135,10 @@ function HelicopterModel() {
 }
 
 export default function HelicopterScene() {
+  const reducedMotion = useReducedMotion() ?? false;
+
   return (
-    <div className="helicopter-scene" aria-label="Illustrative three-dimensional helicopter model">
+    <div className="helicopter-scene" role="img" aria-label="Illustrative three-dimensional helicopter model">
       <Canvas
         camera={{ position: [5.8, 2.9, 8.4], fov: 34 }}
         dpr={[1, 1.5]}
@@ -145,7 +150,7 @@ export default function HelicopterScene() {
           <directionalLight position={[5, 8, 6]} intensity={2.2} />
           <directionalLight position={[-5, 3, -4]} intensity={0.75} color="#83b5d0" />
           <pointLight position={[0, 1, 4]} intensity={0.6} color="#c68b50" />
-          <HelicopterModel />
+          <HelicopterModel reducedMotion={reducedMotion} />
         </Suspense>
       </Canvas>
       <span className="scene-caption">ILLUSTRATIVE 3D AIRCRAFT MODEL</span>
