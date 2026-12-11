@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Compass, MapPin, MountainSnow } from "lucide-react";
 import EnquiryForm from "@/components/enquiry-form";
 import { aircraftPhoto, regions } from "@/data/regions";
 
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const reduceMotion = useReducedMotion();
 
   return (
