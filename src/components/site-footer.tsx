@@ -23,15 +23,15 @@ export default function SiteFooter() {
 
         <div className="footer-column">
           <span className="footer-label">Explore</span>
-          <a href="#experiences">Experiences</a>
-          <a href="#destinations">Destinations</a>
-          <a href="#aircraft">Aircraft visualisation</a>
+          <a href="/experiences">Experiences</a>
+          <a href="/destinations">Destinations</a>
+          <a href="/#aircraft">Aircraft visualisation</a>
         </div>
 
         <div className="footer-column">
           <span className="footer-label">Information</span>
-          <a href="#approach">Our approach</a>
-          <a href="#enquiry">Enquiries</a>
+          <a href="/about">Our approach</a>
+          <a href="/#enquiry">Enquiries</a>
           <span className="footer-muted">Contact details to be confirmed</span>
         </div>
 
@@ -47,7 +47,7 @@ export default function SiteFooter() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Nepal Heli Services</span>
         <span>Himalayan aviation experiences</span>
-        <a href="#top">Back to top ↑</a>
+        <a href="/#top">Back to top ↑</a>
       </div>
     </footer>
   );
