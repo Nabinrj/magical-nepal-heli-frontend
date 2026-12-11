@@ -23,25 +23,25 @@ export default function SiteFooter() {
 
         <div className="footer-column">
           <span className="footer-label">Explore</span>
-          <a href="/experiences">Experiences</a>
-          <a href="/destinations">Destinations</a>
-          <a href="/#aircraft">Aircraft visualisation</a>
-          <a href="/gallery">Gallery</a>
+          <Link href="/experiences">Experiences</Link>
+          <Link href="/destinations">Destinations</Link>
+          <Link href="/#aircraft">Aircraft visualisation</Link>
+          <Link href="/gallery">Gallery</Link>
         </div>
 
         <div className="footer-column">
           <span className="footer-label">Information</span>
-          <a href="/about">Our approach</a>
-          <a href="/faq">FAQs</a>
-          <a href="/contact">Contact</a>
+          <Link href="/about">Our approach</Link>
+          <Link href="/faq">FAQs</Link>
+          <Link href="/contact">Contact</Link>
           <span className="footer-muted">Contact details to be confirmed</span>
         </div>
 
         <div className="footer-contact">
           <span className="footer-label">Start a conversation</span>
-          <a className="footer-contact-link" href="#enquiry">
+          <Link className="footer-contact-link" href="/#enquiry">
             Make an enquiry <ArrowUpRight size={17} />
-          </a>
+          </Link>
           <span className="footer-muted">No booking is confirmed through this preview.</span>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function SiteFooter() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Nepal Heli Services</span>
         <span>Himalayan aviation experiences</span>
-        <a href="/#top">Back to top ↑</a>
+        <Link href="/#top">Back to top ↑</Link>
       </div>
     </footer>
   );
