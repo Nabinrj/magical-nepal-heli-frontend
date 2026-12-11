@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Suspense, useRef } from "react";
-import { Group } from "three";
+import type { Group } from "three";
 
 function HelicopterModel() {
   const aircraft = useRef<Group>(null);
