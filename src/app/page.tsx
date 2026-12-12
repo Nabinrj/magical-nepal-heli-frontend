@@ -1,22 +1,24 @@
 import Hero from "@/components/hero";
 import {
-  AircraftSection,
-  ApproachSection,
+  AircraftShowcase,
+  CategorySection,
   ClosingSection,
-  DestinationsSection,
-  EnquirySection,
-  IntroSection,
-} from "@/components/home-sections";
+  DirectorySection,
+  EditorialSection,
+  HomeIntro,
+  JourneySection,
+} from "@/components/platform-sections";
 
 export default function HomePage() {
   return (
     <main id="main-content">
       <Hero />
-      <IntroSection />
-      <DestinationsSection />
-      <AircraftSection />
-      <ApproachSection />
-      <EnquirySection />
+      <JourneySection />
+      <HomeIntro />
+      <CategorySection />
+      <AircraftShowcase />
+      <EditorialSection />
+      <DirectorySection />
       <ClosingSection />
     </main>
   );

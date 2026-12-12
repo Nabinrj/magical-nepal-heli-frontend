@@ -1,23 +1,24 @@
 # Client Content Approval Checklist
 
-The website currently contains design copy and sample destination content only.
+The public parent website currently describes Nepal Heli Services as an independent information and discovery platform. The new frontend follows that published model.
 
-The following details require written confirmation from Nepal Heli Services before production launch:
+Before production launch, confirm:
 
-- Exact legal/business name and approved logo.
-- Correct website identity and existing header/footer specifications.
-- Whether the company is an operator, travel agency, booking intermediary, or a combination.
-- Services currently offered.
-- Destinations and routes currently serviced.
-- Aircraft models and ownership/operating arrangements.
-- Passenger capacity and aircraft specifications.
-- Approved route, landing, itinerary, and operating information.
-- Pricing, inclusions, exclusions, and applicable conditions.
-- Enquiry phone number, WhatsApp number, email, and physical address.
-- Company registration and aviation credentials, if displayed.
-- Insurance and safety statements, if displayed.
-- Customer testimonials and review permissions.
-- Privacy policy and terms.
-- Approved photographs, videos, and 3D aircraft model.
+- Whether the magical subdomain should mirror the parent website's business model and full content.
+- The exact logo, wordmark, colors, and approved header/footer.
+- Current article titles, publication dates, categories, and destination taxonomy.
+- The current company/operator directory and data display permissions.
+- Whether basic directory listings remain free.
+- Current guest publishing terms, disclosure rules, and commercial fees.
+- Official contact information and privacy policy.
+- Approved photographs, videos, and image licenses.
+- Any company-owned 3D aircraft asset if a specific aircraft model is to be shown.
+- Any requested statistics or business credibility statements.
 
-Do not publish unverified claims or use sample data as live operational information.
+Never publish:
+- Aircraft ownership or operation claims unless verified.
+- Flight availability, schedules, or landing permissions unless supplied by the responsible operator.
+- Safety certifications, insurance statements, rankings, reviews, or endorsements without documentary support.
+- Unverified route/altitude details or prices.
+
+All directory listings must be clearly presented as informational, not as a verification or endorsement programme.

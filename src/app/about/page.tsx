@@ -1,68 +1,50 @@
-import InnerPageHero from "@/components/inner-page-hero";
-import { ArrowUpRight, Compass, MountainSnow, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import InnerHero from "@/components/inner-hero";
+import { editorialImages } from "@/data/platform";
+import { ArrowUpRight, BookOpen, Compass, Info } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Our Approach",
-  description: "Learn about the principles behind planning a considered Himalayan helicopter experience.",
+  title: "About Nepal Heli Services",
+  description: "Learn how Nepal Heli Services presents independent helicopter travel information and company discovery.",
 };
-
-const principles = [
-  {
-    icon: Compass,
-    title: "Clarity before commitment",
-    text: "Understand the proposed route, timing, inclusions, conditions, and limitations before making a decision.",
-  },
-  {
-    icon: MountainSnow,
-    title: "Respect for the landscape",
-    text: "Himalayan environments are extraordinary and sensitive. Travel decisions should be informed by current operating guidance.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Verified information",
-    text: "Aircraft, crew, operating credentials, and flight arrangements should be confirmed directly with the responsible operator.",
-  },
-];
 
 export default function AboutPage() {
   return (
-    <main>
-      <InnerPageHero
-        eyebrow="OUR APPROACH"
-        title="A better journey begins with better questions."
-        description="Explore the principles that should guide every conversation about a Himalayan helicopter experience."
-        image="https://images.unsplash.com/photo-1548588627-f978862b85e1?auto=format&fit=crop&w=2200&q=88"
-        imageAlt="Himalayan mountain landscape near Ghandruk, Nepal"
+    <main id="main-content">
+      <InnerHero
+        eyebrow="ABOUT THE PLATFORM"
+        title="A clearer view of Himalayan helicopter travel."
+        description="Nepal Heli Services brings destination information, travel guides, practical resources, and company discovery together in one place."
+        image={editorialImages.hero}
       />
-      <section className="section-pad interior-content-section">
-        <div className="page-container">
-          <div className="interior-intro">
-            <span className="eyebrow">A THOUGHTFUL START</span>
-            <h2>Mountain travel deserves <em>careful planning.</em></h2>
+      <section className="section-pad interior-section">
+        <div className="page-container about-grid">
+          <div className="about-visual">
+            <Image src={editorialImages.helicopterFlight.src} alt={editorialImages.helicopterFlight.alt} fill sizes="(max-width: 820px) 100vw, 44vw" />
+          </div>
+          <div className="about-copy">
+            <span className="eyebrow">INDEPENDENT INFORMATION & DISCOVERY</span>
+            <h2>Not the operator.<br /><em>Your starting point.</em></h2>
             <p>
-              The purpose of this page is to explain the standards of information and
-              communication the website should represent. The company profile, history,
-              operational role, credentials, and approved brand story must be provided
-              by Nepal Heli Services before this page is published as a factual company biography.
+              Nepal Heli Services describes itself as an independent information
+              platform covering helicopter tours, flights, destinations, operators,
+              travel news, and practical guides across Nepal.
             </p>
-          </div>
-          <div className="principle-grid">
-            {principles.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <article className="principle-card" key={item.title}>
-                  <span className="principle-index">0{index + 1}</span>
-                  <Icon size={25} strokeWidth={1.4} />
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              );
-            })}
-          </div>
-          <div className="interior-cta">
-            <div><span className="eyebrow">HAVE A QUESTION?</span><h2>Start with a conversation.</h2></div>
-            <Link href="/contact" className="button button-dark">Make an enquiry <ArrowUpRight size={16} /></Link>
+            <p>
+              The platform does not own helicopters, employ pilots, operate flights,
+              or directly process bookings. Flight arrangements, pricing, permits,
+              and operational decisions are handled by separate agencies and operators.
+            </p>
+            <p>
+              Its purpose is to help readers understand the landscape, explore useful
+              information, and find companies they can contact directly.
+            </p>
+            <div className="note-box"><Info size={15} style={{ verticalAlign: "middle", marginRight: 8 }} />Directory entries are neutral informational listings, not independently verified endorsements or accreditation.</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 24 }}>
+              <Link href="/guides" className="dark-text-link"><BookOpen size={16} /> Read the guides</Link>
+              <Link href="/companies" className="dark-text-link"><Compass size={16} /> Explore the directory <ArrowUpRight size={14} /></Link>
+            </div>
           </div>
         </div>
       </section>
