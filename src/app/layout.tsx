@@ -3,34 +3,32 @@ import type { ReactNode } from "react";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import "./globals.css";
+import "./search.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://magical.nepalheliservices.com"),
   title: {
-    default: "Nepal Heli Services | Discover the Himalayas from Above",
+    default: "Nepal Heli Services | Independent Himalayan Aviation Guide",
     template: "%s | Nepal Heli Services",
   },
   description:
-    "Explore Nepal’s extraordinary Himalayan landscapes and start a conversation about helicopter experiences currently available.",
+    "Explore Nepal's helicopter travel landscape through destination stories, travel guides, cost information, safety resources, and an independent company directory.",
   applicationName: "Nepal Heli Services",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Nepal Heli Services",
-    title: "Nepal Heli Services | Discover the Himalayas from Above",
+    title: "Nepal Heli Services | Independent Himalayan Aviation Guide",
     description:
-      "A considered way to explore Nepal’s remarkable mountain landscapes.",
+      "Destination stories, practical guides, and independent company information for helicopter travel in Nepal.",
   },
-  robots: {
-    index: false,
-    follow: false,
-  },
+  robots: { index: false, follow: true },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#14283B",
+  themeColor: "#f3f0e8",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

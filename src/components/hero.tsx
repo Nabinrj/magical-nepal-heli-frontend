@@ -1,85 +1,59 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-
-const HelicopterScene = dynamic(() => import("@/components/helicopter-scene"), {
-  ssr: false,
-  loading: () => <div className="scene-loading" aria-label="Loading 3D aircraft visualisation" />,
-});
+import { ArrowDown, ArrowRight, MoveUpRight } from "lucide-react";
+import { editorialImages } from "@/data/platform";
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="hero" id="top">
-      <div className="hero-background">
+    <section className="cinematic-hero" id="top">
+      <div className="hero-image-wrap">
         <Image
-          src="https://images.unsplash.com/photo-1603787663416-88d33de66699?auto=format&fit=crop&w=2400&q=88"
-          alt="Snow-covered Himalayan peaks beneath a clear mountain sky"
+          src={editorialImages.hero.src}
+          alt={editorialImages.hero.alt}
           fill
           priority
           sizes="100vw"
-          className="hero-background-image"
+          className="hero-image"
         />
       </div>
-      <div className="hero-shade" />
-      <div className="hero-grid-overlay" aria-hidden="true" />
-
-      <div className="hero-content page-container">
-        <motion.div
-          className="hero-copy"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="eyebrow eyebrow-light">
-            <span className="eyebrow-line" />
-            HIMALAYAN AVIATION · NEPAL
-          </div>
+      <div className="hero-overlay" />
+      <div className="hero-grain" aria-hidden="true" />
+      <div className="page-container hero-inner">
+        <div className="hero-topline">
+          <span>NEPAL / HIMALAYAS</span>
+          <span>INDEPENDENT TRAVEL INFORMATION</span>
+        </div>
+        <div className="hero-copy">
+          <p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> THE HIMALAYAN AVIATION GUIDE</p>
           <h1>
-            The Himalayas,
-            <em>from a different perspective.</em>
+            The Himalayas.
+            <span>From a different</span>
+            <em>perspective.</em>
           </h1>
-          <p className="hero-description">
-            Discover the extraordinary scale of Nepal’s mountain landscapes.
-            Start a conversation about the helicopter experiences available for your journey.
+          <p className="hero-summary">
+            Discover destinations, understand the details, and explore Nepal’s helicopter
+            travel landscape through independent guides and company information.
           </p>
           <div className="hero-actions">
-            <Link className="button button-light" href="#destinations">
-              Explore destinations <ArrowUpRight size={17} />
+            <Link className="button button-blue" href="/destinations">
+              Explore destinations <MoveUpRight size={16} />
             </Link>
-            <Link className="text-link text-link-light" href="#enquiry">
-              Plan an enquiry <MoveUpRight size={16} />
+            <Link className="hero-secondary-link" href="/companies">
+              Discover companies <ArrowRight size={16} />
             </Link>
-          </div>
-          <div className="hero-footnote">
-            <span className="hero-footnote-dot" />
-            Tailored information starts with a conversation
-          </div>
-        </motion.div>
-
-        <div className="hero-aircraft" aria-hidden="false">
-          <div className="aircraft-orbit orbit-one" />
-          <div className="aircraft-orbit orbit-two" />
-          <HelicopterScene />
-          <div className="aircraft-index">
-            <span>01 / 03</span>
-            <span>ILLUSTRATIVE AIRCRAFT VISUAL</span>
           </div>
         </div>
-      </div>
-
-      <div className="hero-bottom page-container">
-        <span className="hero-bottom-note">A considered way to see Nepal</span>
-        <a href="#experiences" className="scroll-cue">
-          <span>SCROLL TO EXPLORE</span>
-          <ArrowDown size={15} />
-        </a>
-        <span className="hero-coordinate">HIMALAYAS · NEPAL</span>
+        <div className="hero-side-note">
+          <span className="hero-side-line" />
+          <span>THE MOUNTAINS, SEEN DIFFERENTLY</span>
+        </div>
+        <div className="hero-bottomline">
+          <span>01 — DESTINATIONS · GUIDES · DIRECTORY</span>
+          <a href="#journey" className="scroll-cue">
+            SCROLL TO EXPLORE <ArrowDown size={14} />
+          </a>
+          <span>27°42′N / 85°19′E</span>
+        </div>
       </div>
     </section>
   );

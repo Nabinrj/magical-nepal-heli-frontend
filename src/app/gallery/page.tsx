@@ -1,47 +1,44 @@
 import Image from "next/image";
-import InnerPageHero from "@/components/inner-page-hero";
-import { aircraftPhoto, regions } from "@/data/regions";
+import InnerHero from "@/components/inner-hero";
+import { editorialImages } from "@/data/platform";
 
 export const metadata = {
-  title: "Gallery",
-  description: "A visual introduction to Nepal's Himalayan landscapes.",
+  title: "Himalayan Gallery",
+  description: "Editorial photographs of Himalayan landscapes and helicopter travel in Nepal.",
 };
 
-const galleryItems = [
-  { src: regions[0].image, alt: regions[0].imageAlt, label: "Himalayan landscapes", credit: "Unsplash" },
-  { src: aircraftPhoto.src, alt: aircraftPhoto.alt, label: "Helicopter in the Himalayas", credit: aircraftPhoto.credit },
-  { src: regions[1].image, alt: regions[1].imageAlt, label: "Mountain panoramas", credit: "Unsplash" },
-  { src: regions[2].image, alt: regions[2].imageAlt, label: "High mountain valleys", credit: "Unsplash" },
+const gallery = [
+  { image: editorialImages.hero, label: "Himalayan peaks at sunrise" },
+  { image: editorialImages.helicopterFlight, label: "Helicopter flight above the mountains" },
+  { image: editorialImages.helicopterOnMountain, label: "Helicopter photographed at a mountain location" },
+  { image: editorialImages.mountainAerial, label: "Aerial view of Nepal's Himalayan range" },
 ];
 
 export default function GalleryPage() {
   return (
-    <main>
-      <InnerPageHero
+    <main id="main-content">
+      <InnerHero
         eyebrow="GALLERY"
-        title="A closer look at Nepal’s remarkable landscapes."
-        description="An editorial collection of Himalayan imagery. Production photographs should be supplied or approved by the client before launch."
-        image={regions[1].image}
-        imageAlt={regions[1].imageAlt}
+        title="The mountains, in their own words."
+        description="An editorial image collection celebrating Nepal's Himalayan landscapes and helicopter travel."
+        image={editorialImages.hero}
       />
-      <section className="section-pad interior-content-section">
+      <section className="section-pad interior-section">
         <div className="page-container">
           <div className="interior-intro">
             <span className="eyebrow">VISUAL JOURNAL</span>
-            <h2>Landscapes that stay <em>with you.</em></h2>
-            <p>These temporary images establish the gallery layout. Replace them with approved company photography and record the source and permission for every image.</p>
+            <h2>Scale. Light.<br /><em>Perspective.</em></h2>
+            <p>These images are licensed editorial photographs. They do not represent a specific operator&apos;s fleet, route, customer, or current service.</p>
           </div>
           <div className="gallery-grid">
-            {galleryItems.map((item, index) => (
-              <figure className={`gallery-item gallery-item-${index + 1}`} key={item.src}>
-                <div className="gallery-image-wrap">
-                  <Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
-                </div>
-                <figcaption><span>{item.label}</span><small>{item.credit}</small></figcaption>
+            {gallery.map((item) => (
+              <figure className="gallery-tile" key={item.image.source}>
+                <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
+                <span>{item.label}</span>
               </figure>
             ))}
           </div>
-          <p className="content-status-note">The helicopter photograph is a third-party editorial image and does not depict a confirmed Nepal Heli Services aircraft.</p>
+          <p className="content-disclaimer">Image credits are recorded in the repository&apos;s image source register.</p>
         </div>
       </section>
     </main>

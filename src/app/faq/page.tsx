@@ -1,62 +1,61 @@
-import InnerPageHero from "@/components/inner-page-hero";
-import Link from "next/link";
+import InnerHero from "@/components/inner-hero";
+import { editorialImages, platformFacts } from "@/data/platform";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata = {
   title: "Frequently Asked Questions",
-  description: "General questions to help prepare an enquiry about a helicopter experience in Nepal.",
+  description: "Frequently asked questions about Nepal Heli Services as an independent information and discovery platform.",
 };
 
 const questions = [
   {
-    question: "Are the destinations shown on this website currently available by helicopter?",
-    answer: "The destination pages are editorial examples, not a live availability list. Contact the company to confirm which services, routes, and dates can currently be arranged.",
+    q: "What is Nepal Heli Services?",
+    a: "It is an independent information and discovery platform covering helicopter tours, flights, destinations, travel news, practical guides, and a directory of helicopter and travel agencies.",
   },
   {
-    question: "Where can I find the price of a helicopter experience?",
-    answer: "Prices have not been added to this frontend because current package rates and inclusions need to be supplied and approved by the company. Request a current quotation for the exact service and group details.",
+    q: "Is Nepal Heli Services a helicopter operator?",
+    a: "No. The public website states that Nepal Heli Services does not operate aircraft, employ pilots, or own helicopters.",
   },
   {
-    question: "Can I choose my flight date?",
-    answer: "A preferred date can be included in an enquiry, but it is not a confirmed reservation. Availability and operating conditions must be checked by the responsible operator.",
+    q: "Can I book a helicopter tour through this website?",
+    a: "No. This platform provides information and a directory. Bookings, pricing, permits, and flight arrangements are handled directly by separate listed agencies and operators.",
   },
   {
-    question: "Which aircraft will be used?",
-    answer: "The aircraft shown in the 3D scene is illustrative. The actual aircraft type, configuration, and passenger arrangements must be confirmed by the operating company for the proposed flight.",
+    q: "Are listed agencies verified or endorsed?",
+    a: "The public FAQ states that the directory is neutral and informational. Nepal Heli Services does not run an independent verification, accreditation, or trust programme. Readers should confirm licences, insurance, safety records, and services directly with each company.",
   },
   {
-    question: "Do weather and operating conditions affect a flight?",
-    answer: "Helicopter operations in mountainous environments are affected by weather and operational considerations. Follow the responsible operator's current guidance and confirmation.",
+    q: "Can a company list its business?",
+    a: "The public website invites helicopter operators, travel agencies, and aviation-related companies to apply for a directory listing. Check the current listing terms directly with Nepal Heli Services.",
   },
   {
-    question: "Does submitting the form make a booking?",
-    answer: "No. This frontend preview does not transmit form data or create bookings. A secure enquiry service and clear booking terms must be integrated before launch.",
+    q: "Is a basic company listing free?",
+    a: "The parent website currently says a basic directory listing is free and guest publishing is a separate commercial service. Confirm the current terms before relying on them.",
   },
 ];
 
 export default function FaqPage() {
   return (
-    <main>
-      <InnerPageHero
-        eyebrow="TRAVEL INFORMATION"
-        title="Good information makes planning clearer."
-        description="Find answers to common questions before discussing a possible Himalayan helicopter experience."
-        image="https://images.unsplash.com/photo-1603787663416-88d33de66699?auto=format&fit=crop&w=2200&q=88"
-        imageAlt="Snow-covered Himalayan peaks"
+    <main id="main-content">
+      <InnerHero
+        eyebrow="FREQUENTLY ASKED QUESTIONS"
+        title="The important details, clearly explained."
+        description="Understand what the platform does, how the directory works, and where to go for actual flight arrangements."
+        image={editorialImages.hero}
       />
-      <section className="section-pad interior-content-section">
+      <section className="section-pad interior-section">
         <div className="page-container faq-layout">
-          <div className="faq-intro">
+          <div className="interior-intro">
             <span className="eyebrow">QUESTIONS & ANSWERS</span>
-            <h2>What you should <em>know first.</em></h2>
-            <p>Operational details can change. Always rely on current information confirmed by the responsible operator.</p>
-            <Link href="/contact" className="text-link text-link-dark">Ask a specific question <ArrowUpRight size={16} /></Link>
+            <h2>Know what the platform does.</h2>
+            <p>These answers summarize the publicly stated information on the main Nepal Heli Services website. Check the source for the latest terms.</p>
+            <a href={platformFacts.faqUrl} target="_blank" rel="noreferrer" className="dark-text-link">Open the published FAQ <ArrowUpRight size={14} /></a>
           </div>
           <div className="faq-list">
             {questions.map((item, index) => (
-              <details className="faq-item" key={item.question}>
-                <summary><span className="faq-index">0{index + 1}</span><span>{item.question}</span><span className="faq-toggle">+</span></summary>
-                <p>{item.answer}</p>
+              <details className="faq-item" key={item.q}>
+                <summary><span>0{index + 1}</span>{item.q}<span>+</span></summary>
+                <p>{item.a}</p>
               </details>
             ))}
           </div>

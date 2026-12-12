@@ -1,44 +1,46 @@
 import Image from "next/image";
 import Link from "next/link";
-import InnerPageHero from "@/components/inner-page-hero";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import { regions } from "@/data/regions";
+import InnerHero from "@/components/inner-hero";
+import { destinations, editorialImages } from "@/data/platform";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata = {
   title: "Himalayan Destinations",
-  description: "Explore regions across Nepal's Himalayan landscape.",
+  description: "Explore Nepal Heli Services destination guides and Himalayan travel stories.",
 };
 
 export default function DestinationsPage() {
   return (
-    <main>
-      <InnerPageHero
+    <main id="main-content">
+      <InnerHero
         eyebrow="DESTINATIONS"
-        title="Explore the places that shape the Himalayas."
-        description="A visual introduction to Nepal's mountain regions. Ask the team to verify whether a flight experience is currently available for your preferred destination."
-        image="https://images.unsplash.com/photo-1603787663416-88d33de66699?auto=format&fit=crop&w=2200&q=88"
-        imageAlt="Snow-covered Himalayan mountain peaks"
+        title="The landscape is the story."
+        description="Explore destination coverage from Nepal's Himalayan regions. These are editorial guides, not confirmations of available flights or landing permissions."
+        image={editorialImages.mountainAerial}
       />
-      <section className="section-pad interior-content-section">
+      <section className="section-pad interior-section">
         <div className="page-container">
-          <div className="destination-grid">
-            {regions.map((region, index) => (
-              <article className="destination-card" key={region.slug}>
-                <Link href={`/destinations/${region.slug}`} className="destination-image-wrap destination-card-link" aria-label={`Explore ${region.name}`}>
-                  <Image src={region.image} alt={region.imageAlt} fill sizes="(max-width: 760px) 100vw, 33vw" className="destination-image" />
-                  <span className="destination-number">0{index + 1}</span>
-                  <span className="destination-image-label"><MapPin size={13} /> NEPAL</span>
+          <div className="interior-intro">
+            <span className="eyebrow">EXPLORE NEPAL</span>
+            <h2>From familiar peaks<br /><em>to quieter valleys.</em></h2>
+            <p>Explore the places currently covered by the guide library. For actual flight arrangements, routes, and operating conditions, contact an appropriate company directly.</p>
+          </div>
+          <div className="destination-list">
+            {destinations.map((destination) => (
+              <article className="destination-card" key={destination.slug}>
+                <Link className="destination-card-image" href={"/destinations/" + destination.slug} aria-label={"Read about " + destination.name}>
+                  <Image src={destination.image.src} alt={destination.image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
                 </Link>
-                <div className="destination-info">
-                  <div className="destination-eyebrow">{region.eyebrow}</div>
-                  <h3>{region.name}</h3>
-                  <p>{region.description}</p>
-                  <Link href={`/destinations/${region.slug}`} className="card-link">Explore region <ArrowUpRight size={16} /></Link>
+                <div className="destination-card-body">
+                  <span className="destination-card-meta">{destination.category} / {destination.region}</span>
+                  <h2>{destination.name}</h2>
+                  <p>{destination.summary}</p>
+                  <Link href={"/destinations/" + destination.slug} className="destination-card-link">Explore the guide <ArrowUpRight size={15} /></Link>
                 </div>
               </article>
             ))}
           </div>
-          <p className="content-status-note">Destination descriptions are editorial examples. They do not confirm flight routes, landing permissions, or service availability.</p>
+          <p className="content-disclaimer">Photography is editorial and illustrative. An image does not represent a confirmed flight route, landing location, operator, or service.</p>
         </div>
       </section>
     </main>

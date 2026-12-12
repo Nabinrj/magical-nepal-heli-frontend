@@ -3,71 +3,50 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, MountainSnow, X } from "lucide-react";
+import SiteSearch from "@/components/site-search";
 
-const navigation = [
-  { label: "Experiences", href: "/experiences" },
+const links = [
   { label: "Destinations", href: "/destinations" },
-  { label: "The aircraft", href: "/#aircraft" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "About", href: "/about" },
+  { label: "Travel guides", href: "/guides" },
+  { label: "Companies", href: "/companies" },
+  { label: "Pilgrimage", href: "/pilgrimage-tours" },
+  { label: "Heli trekking", href: "/heli-trekking" },
 ];
 
 export default function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
     <header className="site-header">
-      <div className="header-inner">
-        <Link className="brand" href="/" aria-label="Nepal Heli Services home" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">
-            <MountainSnow size={25} strokeWidth={1.45} />
-          </span>
-          <span className="brand-copy">
-            <strong>NEPAL HELI</strong>
-            <small>SERVICES</small>
-          </span>
+      <div className="header-pill page-container">
+        <Link href="/" className="brand" aria-label="Nepal Heli Services home" onClick={close}>
+          <span className="brand-mark"><MountainSnow size={22} strokeWidth={1.6} /></span>
+          <span className="brand-wordmark"><strong>NEPAL HELI</strong><small>SERVICES</small></span>
         </Link>
-
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
+          {links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </nav>
-
-        <Link className="header-cta" href="/#enquiry">
-          Plan your journey <ArrowUpRight size={16} />
-        </Link>
-
+        <SiteSearch />
+        <Link href="/list-your-agency" className="header-action">List your agency <ArrowUpRight size={15} /></Link>
         <button
           className="mobile-menu-button"
           type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setOpen((value) => !value)}
         >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
-
-      <div
-        className={`mobile-nav-panel ${menuOpen ? "is-open" : ""}`}
-        id="mobile-navigation"
-        aria-hidden={!menuOpen}
-      >
+      <div className={"mobile-nav-panel" + (open ? " is-open" : "")} id="mobile-navigation" aria-hidden={!open}>
         <nav aria-label="Mobile navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
-              {item.label}
-            </Link>
-          ))}
-          <Link className="mobile-nav-cta" href="/#enquiry" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
-            Plan your journey <ArrowUpRight size={16} />
-          </Link>
+          {links.map((item) => <Link key={item.href} href={item.href} onClick={close} tabIndex={open ? 0 : -1}>{item.label}</Link>)}
+          <Link href="/blog" onClick={close} tabIndex={open ? 0 : -1}>News & articles</Link>
+          <Link href="/about" onClick={close} tabIndex={open ? 0 : -1}>About the platform</Link>
+          <Link href="/contact" onClick={close} tabIndex={open ? 0 : -1}>Contact</Link>
+          <Link href="/list-your-agency" className="mobile-nav-cta" onClick={close} tabIndex={open ? 0 : -1}>List your agency <ArrowUpRight size={16} /></Link>
         </nav>
       </div>
     </header>

@@ -1,36 +1,44 @@
-# Nepal Heli Services — Premium Frontend
+# Nepal Heli Services — Cinematic Frontend
 
-A premium Himalayan aviation and helicopter-experience website foundation.
+A Joby-inspired, Himalayan editorial and discovery website built with Next.js, React, TypeScript, Motion, and React Three Fiber.
 
-## Stack
-- Next.js App Router + React + TypeScript
-- Tailwind CSS v4
-- Three.js through React Three Fiber for the illustrative 3D aircraft scene
-- Motion for interface animation
-- Lucide React icons
+## Product model
+
+The public Nepal Heli Services website describes the business as an independent information and discovery platform. It is not a helicopter operator and does not own aircraft, employ pilots, operate flights, or process bookings. The frontend therefore focuses on destination discovery, practical guides, news, and a neutral company directory.
 
 ## Development
-```bash
+
 npm install
 npm run dev
-```
 
 Quality checks:
-```bash
+
 npm run lint
 npm run typecheck
 npm run build
-```
 
-## Important content status
-This repository was initially empty. The current implementation is a frontend foundation and design prototype, not a verified publication of company services. Tour availability, operator credentials, prices, aircraft identity, routes, landing arrangements, contact details, and customer reviews must be supplied and approved by Nepal Heli Services before launch.
+## Visual direction
 
-The 3D helicopter is an illustrative procedural model. Replace it with a client-approved and properly licensed GLB/GLTF aircraft model before representing it as the company's aircraft.
+- Joby-inspired cinematic storytelling, pinned scroll narrative, large typography, and image showcases.
+- Original Himalayan editorial palette: cream, white, alpine blue, ink, glacier mist, and warm dusk.
+- Scroll-linked storytelling on desktop; a reduced, stacked story on mobile.
+- Illustrative 3D helicopter model and stylised terrain. The model is not an aircraft owned or operated by Nepal Heli Services.
 
-The enquiry form is frontend-only and does not send or store customer data.
+## Image sources
 
-## Media
-The initial homepage uses temporary Unsplash imagery for layout composition. Replace it with client-owned or properly licensed production photography and record each asset in docs/assets/image-source-register.md.
+Editorial imagery is loaded from Unsplash image CDN URLs. Credits, original source pages, and license references are maintained in docs/assets/image-source-register.md. Replace these temporary editorial images with client-owned assets where available.
 
-## Project constraints
-See AGENTS.md for non-negotiable project rules.
+## Important content rules
+
+- Do not describe the platform as a helicopter operator.
+- Do not imply that a destination card is a bookable flight or confirmed landing.
+- Directory listings are neutral informational entries, not ratings, endorsements, accreditation, or safety verification.
+- Actual arrangements must be confirmed directly with the relevant operator or agency.
+- The public parent site states that basic company listings are currently free and guest publishing is a separate commercial service. Verify these terms before launch.
+- The contact address info@nepalheliservices.com and location Kathmandu, Nepal are shown on the public parent site.
+
+## Frontend-only boundary
+
+No booking engine, API submission, authentication, customer database, payment, newsletter persistence, or flight availability system is implemented.
+
+The subdomain metadata is currently configured with noindex while the design is under review. Change this only after the client approves the content and deployment target.

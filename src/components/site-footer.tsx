@@ -1,55 +1,63 @@
 import Link from "next/link";
 import { ArrowUpRight, MountainSnow } from "lucide-react";
 
+const footerGroups = [
+  {
+    title: "Explore",
+    links: [
+      ["Destinations", "/destinations"],
+      ["Travel guides", "/guides"],
+      ["Pilgrimage tours", "/pilgrimage-tours"],
+      ["Heli trekking", "/heli-trekking"],
+    ],
+  },
+  {
+    title: "Discover",
+    links: [
+      ["Companies & operators", "/companies"],
+      ["Latest articles", "/blog"],
+      ["FAQs", "/faq"],
+      ["Gallery", "/gallery"],
+    ],
+  },
+  {
+    title: "For companies",
+    links: [
+      ["List your agency", "/list-your-agency"],
+      ["Guest publishing", "/guest-blog"],
+      ["About the platform", "/about"],
+      ["Contact", "/contact"],
+    ],
+  },
+];
+
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="footer-main">
-        <div className="footer-brand-block">
-          <Link className="brand brand-footer" href="/" aria-label="Nepal Heli Services home">
-            <span className="brand-mark" aria-hidden="true">
-              <MountainSnow size={25} strokeWidth={1.45} />
-            </span>
-            <span className="brand-copy">
-              <strong>NEPAL HELI</strong>
-              <small>SERVICES</small>
-            </span>
+      <div className="page-container footer-top">
+        <div className="footer-brand-column">
+          <Link href="/" className="brand footer-brand" aria-label="Nepal Heli Services home">
+            <span className="brand-mark"><MountainSnow size={23} strokeWidth={1.5} /></span>
+            <span className="brand-wordmark"><strong>NEPAL HELI</strong><small>SERVICES</small></span>
           </Link>
           <p>
-            A considered way to discover Nepal’s extraordinary mountain landscapes.
-            Speak with the team to explore the experiences currently available.
+            An independent information and discovery platform for Nepal’s helicopter
+            travel landscape, destinations, operators, and practical guides.
           </p>
+          <a href="mailto:info@nepalheliservices.com" className="footer-email">info@nepalheliservices.com <ArrowUpRight size={14} /></a>
         </div>
 
-        <div className="footer-column">
-          <span className="footer-label">Explore</span>
-          <Link href="/experiences">Experiences</Link>
-          <Link href="/destinations">Destinations</Link>
-          <Link href="/#aircraft">Aircraft visualisation</Link>
-          <Link href="/gallery">Gallery</Link>
-        </div>
-
-        <div className="footer-column">
-          <span className="footer-label">Information</span>
-          <Link href="/about">Our approach</Link>
-          <Link href="/faq">FAQs</Link>
-          <Link href="/contact">Contact</Link>
-          <span className="footer-muted">Contact details to be confirmed</span>
-        </div>
-
-        <div className="footer-contact">
-          <span className="footer-label">Start a conversation</span>
-          <Link className="footer-contact-link" href="/#enquiry">
-            Make an enquiry <ArrowUpRight size={17} />
-          </Link>
-          <span className="footer-muted">No booking is confirmed through this preview.</span>
-        </div>
+        {footerGroups.map((group) => (
+          <div className="footer-link-group" key={group.title}>
+            <h3>{group.title}</h3>
+            {group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          </div>
+        ))}
       </div>
-
-      <div className="footer-bottom">
+      <div className="page-container footer-bottom">
         <span>© {new Date().getFullYear()} Nepal Heli Services</span>
-        <span>Himalayan aviation experiences</span>
-        <Link href="/#top">Back to top ↑</Link>
+        <span>Kathmandu, Nepal</span>
+        <span>Independent information. Direct arrangements with listed companies.</span>
       </div>
     </footer>
   );

@@ -1,30 +1,42 @@
-# Project Engineering Rules
+# Project Rules — Nepal Heli Services
 
-## Product
-- Build a premium, trustworthy helicopter-tourism frontend for Nepal Heli Services.
-- The codebase is frontend-only until the owner explicitly scopes backend work.
-- Never invent business facts, certifications, aircraft ownership, flight schedules, routes, prices, testimonials, or availability.
-- Mark sample content as unverified and keep launch blockers in docs.
+## Product truth
+- Treat Nepal Heli Services as an independent information and discovery platform, consistent with its published parent website.
+- It is not a helicopter operator and does not own aircraft, employ pilots, operate flights, or process bookings.
+- Never invent operator relationships, availability, route access, landing permission, prices, aircraft ownership, certifications, ratings, reviews, or safety claims.
+- Directory entries are neutral information, not endorsements, verification, accreditation, or ranking.
+- Use current public-site content as source material, and flag any facts that require client approval.
 
-## Design
-- Visual direction: premium editorial travel + Himalayan aviation + restrained immersive 3D.
-- Proposed palette: midnight navy #14283B, deep navy #0C1B2A, warm ivory #F7F5F0, glacier blue #83B5D0, ice mist #E7F0F5, mountain amber #C68B50, charcoal #242C33, slate #66737D.
-- Typography: Cormorant Garamond for display headings and Manrope for body/interface text.
-- Use a consistent spacing scale and responsive layouts.
-- Avoid generic gradients, excessive glassmorphism, noisy animations, and decorative effects without a UX purpose.
-- Keep the header/footer structure conservative if existing brand assets or structure become available.
+## Visual direction
+- Reference: Joby Aviation website storytelling and Landing Love review.
+- Do not copy Joby branding, assets, exact layouts, eVTOL aircraft, or company claims.
+- Design language: cinematic editorial, Himalayan photography, pinned scroll narrative, oversized typography, restrained alpine blue accents, image-led sections, and a careful 3D aircraft illustration.
+- Palette: cream #F3F0E8, paper #FCFBF8, alpine blue #1769E8, deep blue #0D3C70, ink #111820, glacier mist #A8C7DE, dusk #D79A72, slate #697781.
+- Use Manrope as the main typeface.
+- Keep spacing, image ratios, and component treatments consistent.
+
+## Imagery
+- Prefer client-owned and licensed Himalayan photographs.
+- Current Unsplash images are editorial placeholders and must retain source records in docs/assets/image-source-register.md.
+- Never present a generic helicopter photograph or procedural 3D model as the company's aircraft.
+- Keep alt text factual and avoid assigning an exact destination to a photograph unless its source verifies that location.
+
+## Motion and 3D
+- Use Motion scroll values and CSS sticky layout for the pinned story.
+- Desktop may use a pinned narrative; mobile and reduced-motion users must get a simple stacked story.
+- Use React Three Fiber only for the illustrative model.
+- 3D must have a loading state and a non-WebGL fallback.
+- Avoid scroll hijacking and heavy continuous animation.
+- Respect prefers-reduced-motion and dispose resources correctly.
 
 ## Engineering
-- TypeScript strict mode. Avoid the any type.
-- Prefer Server Components; add client boundaries only for interactions, animation, and WebGL.
-- Keep components small, reusable, and typed.
-- Do not add dependencies without a clear need.
-- Use semantic HTML and accessible names.
-- Every visible control must work or be explicitly disabled/labelled as a placeholder.
-- All external imagery must be client-owned or properly licensed; keep an asset source register.
-- All 3D scenes need a loading state, an error/fallback state, reduced-motion consideration, and a non-WebGL fallback.
-- Do not embed secrets or credentials.
-- Do not connect to a backend, database, payment provider, or production reservation system in the frontend-only phase.
+- TypeScript strict mode; avoid any.
+- Keep components typed and reusable.
+- Prefer server components unless client interactivity is required.
+- No backend, database, booking, payment, authentication, or persistent form submission in this phase.
+- Every visible interactive control must work.
+- Do not introduce unnecessary dependencies.
+- Preserve noindex during preview until content is approved.
 
 ## Verification
-Before reporting completion, run lint, typecheck, build, and relevant browser checks when the environment permits. State which checks actually ran and their outcomes. Never claim a check passed if it was not executed.
+Run npm run lint, npm run typecheck, and npm run build. Report only checks that actually executed.
