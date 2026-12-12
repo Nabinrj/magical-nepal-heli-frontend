@@ -52,6 +52,7 @@ function HelicopterModel({ reducedMotion, progress }: {
   const mainRotor = useRef<Group>(null);
   const tailRotor = useRef<Group>(null);
   const { camera } = useThree();
+  const cameraRef = useRef(camera);
 
   useFrame(({ clock }) => {
     const time = clock.getElapsedTime();
@@ -72,9 +73,9 @@ function HelicopterModel({ reducedMotion, progress }: {
     if (!reducedMotion) {
       if (mainRotor.current) mainRotor.current.rotation.y = time * 13;
       if (tailRotor.current) tailRotor.current.rotation.x = time * 13;
-      camera.position.x = 5.8 + (scroll - 0.5) * 1.25;
-      camera.position.y = 2.9 + Math.sin(scroll * Math.PI) * 0.38;
-      camera.lookAt(0, 0, 0);
+      cameraRef.current.position.x = 5.8 + (scroll - 0.5) * 1.25;
+      cameraRef.current.position.y = 2.9 + Math.sin(scroll * Math.PI) * 0.38;
+      cameraRef.current.lookAt(0, 0, 0);
     }
   });
 

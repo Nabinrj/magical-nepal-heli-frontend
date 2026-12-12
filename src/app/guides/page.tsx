@@ -1,5 +1,5 @@
 import InnerHero from "@/components/inner-hero";
-import { guideCategories, editorialImages } from "@/data/platform";
+import { editorialImages } from "@/data/platform";
 import { BookOpen, MountainSnow, ShieldCheck, Wallet, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 

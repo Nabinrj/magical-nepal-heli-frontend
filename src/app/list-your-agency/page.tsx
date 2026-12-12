@@ -1,5 +1,5 @@
 import InnerHero from "@/components/inner-hero";
-import { ArrowUpRight, Building2, FileText, Info } from "lucide-react";
+import { ArrowUpRight, FileText, Info } from "lucide-react";
 import { editorialImages, platformFacts } from "@/data/platform";
 
 export const metadata = {

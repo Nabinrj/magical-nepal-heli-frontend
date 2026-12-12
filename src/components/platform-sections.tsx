@@ -135,7 +135,7 @@ export function AircraftShowcase() {
               Aircraft type, passenger configuration, operating limitations, and
               route conditions vary by operator and flight. Use this illustrative
               3D view as a visual introduction—not as a representation of a
-              specific company's fleet.
+              specific company&apos;s fleet.
             </p>
             <Link href="/guides#safety" className="dark-text-link">Explore preparation and safety guides <ArrowUpRight size={16} /></Link>
             <div className="aircraft-caption">
@@ -228,7 +228,7 @@ export function ClosingSection() {
       <div className="page-container closing-vision-copy">
         <p className="eyebrow eyebrow-light">NEPAL HELI SERVICES</p>
         <h2>Better information.<br /><em>More meaningful journeys.</em></h2>
-        <p>An independent starting point for exploring Nepal's helicopter travel landscape.</p>
+        <p>An independent starting point for exploring Nepal&apos;s helicopter travel landscape.</p>
         <div className="closing-actions">
           <Link href="/guides" className="button button-blue">Explore the guides <ArrowUpRight size={16} /></Link>
           <Link href="/about" className="closing-text-link">How the platform works <ArrowRight size={15} /></Link>

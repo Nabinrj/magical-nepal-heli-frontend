@@ -28,7 +28,7 @@ export default function GalleryPage() {
           <div className="interior-intro">
             <span className="eyebrow">VISUAL JOURNAL</span>
             <h2>Scale. Light.<br /><em>Perspective.</em></h2>
-            <p>These images are licensed editorial photographs. They do not represent a specific operator's fleet, route, customer, or current service.</p>
+            <p>These images are licensed editorial photographs. They do not represent a specific operator&apos;s fleet, route, customer, or current service.</p>
           </div>
           <div className="gallery-grid">
             {gallery.map((item) => (
@@ -38,7 +38,7 @@ export default function GalleryPage() {
               </figure>
             ))}
           </div>
-          <p className="content-disclaimer">Image credits are recorded in the repository's image source register.</p>
+          <p className="content-disclaimer">Image credits are recorded in the repository&apos;s image source register.</p>
         </div>
       </section>
     </main>
