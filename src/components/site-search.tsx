@@ -9,6 +9,7 @@ type SearchResult = {
   label: string;
   description: string;
   href: string;
+  external?: boolean;
   type: string;
 };
 
@@ -46,7 +47,7 @@ export default function SiteSearch() {
       .map((item) => ({
         label: item.title,
         description: item.category + " · " + item.published,
-        href: "/blog",
+        href: item.href,
         external: true,
         type: "Journal",
       }));
