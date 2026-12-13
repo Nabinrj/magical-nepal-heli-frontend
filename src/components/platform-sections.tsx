@@ -218,7 +218,7 @@ export function ClosingSection() {
       <div className="closing-vision-overlay" />
       <div className="page-container closing-vision-copy">
         <p className="eyebrow eyebrow-light">YOUR NEXT JOURNEY STARTS HERE</p>
-        <h2>Let's plan something<br /><em>worth remembering.</em></h2>
+        <h2>Let&apos;s plan something<br /><em>worth remembering.</em></h2>
         <p>Share the places you have in mind, the time you have, and the kind of experience you are looking for.</p>
         <div className="closing-actions">
           <Link href="/contact" className="button button-blue">Start an enquiry <ArrowUpRight size={16} /></Link>
