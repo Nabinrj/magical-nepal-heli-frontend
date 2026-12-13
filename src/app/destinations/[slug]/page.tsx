@@ -1,22 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
-import PageHero from "@/components/page-hero";
-import PackageCard from "@/components/package-card";
-import InquiryForm from "@/components/inquiry-form";
-import { activities, destinations, packagesForDestination } from "@/data/gw";
+import InnerHero from "@/components/inner-hero";
+import { destinations, editorialImages } from "@/data/platform";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return destinations.map((item) => ({ slug: item.slug }));
+  return destinations.map((destination) => ({ slug: destination.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const destination = destinations.find((item) => item.slug === slug);
   return {
-    title: destination ? destination.name : "Destination",
+    title: destination ? destination.name : "Destination guide",
     description: destination?.summary,
   };
 }
@@ -26,79 +25,53 @@ export default async function DestinationDetailPage({ params }: Props) {
   const destination = destinations.find((item) => item.slug === slug);
   if (!destination) notFound();
 
-  const related = packagesForDestination(destination.slug);
-
   return (
     <main id="main-content">
-      <PageHero
-        eyebrow="Destination"
-        title={<>Discover <em>{destination.name}.</em></>}
+      <InnerHero
+        eyebrow={destination.category.toUpperCase()}
+        title={destination.name}
         description={destination.summary}
         image={destination.image}
-        imageAlt={destination.name}
-        crumbs={[{ label: "Destinations", href: "/destinations" }, { label: destination.name }]}
       />
 
-      <section className="gw-section gw-section--cream">
-        <div className="page-container">
-          <div className="gw-section-head">
-            <div>
-              <span className="eyebrow">Why {destination.name}</span>
-              <h2>Journeys in <em>{destination.name}.</em></h2>
-            </div>
+      <section className="section-pad interior-section">
+        <div className="page-container nhs-destination-detail">
+          <div className="nhs-destination-detail-image">
+            <Image
+              src={destination.image.src}
+              alt={destination.image.alt}
+              fill
+              sizes="(max-width: 820px) 100vw, 48vw"
+            />
+            <span>{destination.region.toUpperCase()}</span>
+          </div>
+          <div className="nhs-destination-detail-copy">
+            <span className="eyebrow">REGIONAL CONTEXT</span>
+            <h2>Understand the place<br /><em>before the plan.</em></h2>
+            <p>{destination.summary}</p>
             <p>
-              {destination.packages > 0
-                ? `Browse ${related.length} itineraries we can tailor to your dates and interests.`
-                : "We craft tailor-made journeys here on request. Tell us your dates and we will design an itinerary."}
+              This page is a starting point for research, not a flight offer. Routes,
+              aircraft, landing access, weather limitations and availability vary by
+              operator and date. Confirm all current details directly with the responsible company.
             </p>
-          </div>
-
-          {related.length > 0 ? (
-            <div className="package-grid">
-              {related.map((item) => <PackageCard key={item.slug} item={item} />)}
+            <div className="nhs-destination-actions">
+              <Link href="/guides" className="button button-blue">Read travel guides <ArrowUpRight size={15} /></Link>
+              <Link href="/companies" className="dark-text-link">Browse company information <ArrowUpRight size={15} /></Link>
             </div>
-          ) : (
-            <div className="info-grid">
-              <div className="info-card">
-                <span>01</span>
-                <h3>Tailor-made planning</h3>
-                <p>Every trip is built around your interests, budget and travel dates.</p>
-              </div>
-              <div className="info-card">
-                <span>02</span>
-                <h3>Local expertise</h3>
-                <p>Our team arranges guides, permits, transfers and accommodation.</p>
-              </div>
-              <div className="info-card">
-                <span>03</span>
-                <h3>On-trip support</h3>
-                <p>We stay in touch before, during and after your journey.</p>
-              </div>
-            </div>
-          )}
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 34 }}>
-            {activities.slice(0, 6).map((activity) => (
-              <Link key={activity.slug} href={`/activities/${activity.slug}`} className="gw-link" style={{ padding: "8px 14px", border: "1px solid var(--line)", borderRadius: 999, background: "var(--paper)" }}>
-                {activity.title} <ArrowUpRight size={13} />
-              </Link>
-            ))}
+            <Link href="/destinations" className="nhs-back-link"><ArrowLeft size={14} /> All destinations</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="gw-section gw-section--paper">
-        <div className="page-container" style={{ display: "grid", gap: 36 }}>
-          <div style={{ maxWidth: 720 }}>
-            <span className="eyebrow">Plan {destination.name}</span>
-            <h2 style={{ margin: "12px 0 10px", fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 800, letterSpacing: "-.05em", lineHeight: 1.05 }}>
-              Let&apos;s build your {destination.name} itinerary.
-            </h2>
-            <p style={{ margin: 0, color: "var(--slate)", fontSize: 12, lineHeight: 1.9 }}>
-              Share your travel dates and interests and we will send a tailored proposal.
-            </p>
+          <div className="note-box nhs-destination-note">
+            <Image
+              src={editorialImages.mountainAerial.src}
+              alt={editorialImages.mountainAerial.alt}
+              fill
+              sizes="100vw"
+            />
+            <span>
+              Editorial imagery only. A photograph does not establish that a flight,
+              route or landing is available.
+            </span>
           </div>
-          <InquiryForm heading={`Enquire about ${destination.name}`} subject={`${destination.name} enquiry`} />
         </div>
       </section>
     </main>

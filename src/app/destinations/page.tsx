@@ -1,48 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import PageHero from "@/components/page-hero";
-import { company, destinations } from "@/data/gw";
+import InnerHero from "@/components/inner-hero";
+import { destinations, editorialImages } from "@/data/platform";
 
 export const metadata = {
-  title: "Destinations",
-  description: "Explore Nepal, Bhutan, Tibet, the Maldives, South India and Kailash with Galaxy World Travels Services.",
+  title: "Himalayan Destinations",
+  description:
+    "Explore destination guides for Nepal's Himalayan regions and learn the context behind helicopter travel.",
 };
 
 export default function DestinationsPage() {
   return (
     <main id="main-content">
-      <PageHero
-        eyebrow="Destinations"
-        title={<>The world, one <em>journey</em> at a time.</>}
-        description="From the high Himalaya to island shores and sacred plateaus, discover the places we know and love."
-        image={company.heroImage}
-        imageAlt="Himalayan landscape"
-        crumbs={[{ label: "Destinations" }]}
+      <InnerHero
+        eyebrow="DESTINATION GUIDES"
+        title="Start with the place. Understand the journey."
+        description="Explore the landscapes, regions and travel context behind Nepal's Himalayan aviation experiences."
+        image={editorialImages.hero}
       />
 
-      <section className="gw-section gw-section--cream">
+      <section className="section-pad interior-section">
         <div className="page-container">
-          <div className="gw-section-head">
-            <div>
-              <span className="eyebrow">Where we travel</span>
-              <h2>Choose your <em>horizon.</em></h2>
-            </div>
-            <p>Each destination page collects the trips, activities and inspiration to help you plan.</p>
+          <div className="interior-intro">
+            <span className="eyebrow">THE HIMALAYAN LANDSCAPE</span>
+            <h2>Every region has<br /><em>its own story.</em></h2>
+            <p>
+              Browse regional introductions before comparing companies or asking about
+              current flight arrangements. Images are editorial and do not confirm a route,
+              landing site or service.
+            </p>
           </div>
 
-          <div className="gw-dest-grid">
+          <div className="destination-list">
             {destinations.map((destination) => (
-              <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="gw-dest-card">
-                <Image src={destination.image} alt={destination.name} fill sizes="(max-width: 720px) 100vw, 33vw" />
-                <div className="gw-dest-card-body">
-                  <span className="gw-dest-card-meta">{destination.packages > 0 ? `${destination.packages} packages` : "Tailor-made"}</span>
-                  <h3>{destination.name}</h3>
+              <article className="destination-card" key={destination.slug}>
+                <Link
+                  className="destination-card-image"
+                  href={"/destinations/" + destination.slug}
+                  aria-label={"Explore " + destination.name}
+                >
+                  <Image
+                    src={destination.image.src}
+                    alt={destination.image.alt}
+                    fill
+                    sizes="(max-width: 760px) 100vw, 33vw"
+                  />
+                </Link>
+                <div className="destination-card-body">
+                  <span className="destination-card-meta">{destination.region} · {destination.category}</span>
+                  <h2>{destination.name}</h2>
                   <p>{destination.summary}</p>
-                  <span className="gw-dest-card-link">Explore {destination.name} <ArrowUpRight size={14} /></span>
+                  <Link className="destination-card-link" href={"/destinations/" + destination.slug}>
+                    Read destination guide <ArrowUpRight size={14} />
+                  </Link>
                 </div>
-              </Link>
+              </article>
             ))}
+          </div>
+          <div className="note-box">
+            Destination coverage is informational. Contact the relevant operator directly to
+            confirm whether a service is currently offered and what permissions or conditions apply.
           </div>
         </div>
       </section>

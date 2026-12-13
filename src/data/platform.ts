@@ -130,8 +130,8 @@ export const guideCategories: GuideCategory[] = [
   { slug: "travel-guide", title: "Travel guides", eyebrow: "Plan with context", description: "Seasonality, preparation, itinerary planning, and practical travel context.", icon: "book", href: "/guides#travel" },
   { slug: "cost-guide", title: "Cost guides", eyebrow: "Understand the numbers", description: "Learn what can influence helicopter-tour pricing and what to ask when comparing quotations.", icon: "wallet", href: "/guides#cost" },
   { slug: "safety-regulations", title: "Safety & regulations", eyebrow: "Know before you go", description: "Read general information about weather, passenger preparation, and regulatory questions.", icon: "shield", href: "/guides#safety" },
-  { slug: "pilgrimage-tours", title: "Pilgrimage tours", eyebrow: "Sacred landscapes", description: "Editorial coverage of Himalayan pilgrimage destinations and travel traditions.", icon: "pilgrimage", href: "/pilgrimage-tours" },
-  { slug: "heli-trekking", title: "Heli trekking", eyebrow: "Walk further, plan smarter", description: "Guides about trek-and-fly ideas, mountain logistics, and helicopter-supported journeys.", icon: "trek", href: "/heli-trekking" },
+  { slug: "pilgrimage-tours", title: "Pilgrimage tours", eyebrow: "Sacred landscapes", description: "Editorial coverage of Himalayan pilgrimage destinations and travel traditions.", icon: "pilgrimage", href: "/guides#pilgrimage" },
+  { slug: "heli-trekking", title: "Heli trekking", eyebrow: "Walk further, plan smarter", description: "Guides about trek-and-fly ideas, mountain logistics, and helicopter-supported journeys.", icon: "trek", href: "/guides#heli-trekking" },
   { slug: "companies-operators", title: "Companies & operators", eyebrow: "Explore the directory", description: "Find neutral directory information and contact companies directly for current services.", icon: "directory", href: "/companies" },
 ];
 

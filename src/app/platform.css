@@ -1,0 +1,253 @@
+/* Page-specific layouts for the Nepal Heli Services information platform. */
+
+.nhs-destination-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(34px, 6vw, 82px);
+}
+
+.nhs-destination-detail-image {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  background: #c7d2d7;
+}
+
+.nhs-destination-detail-image img { object-fit: cover; }
+.nhs-destination-detail-image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7,19,30,.5), transparent 58%);
+  content: "";
+}
+
+.nhs-destination-detail-image > span {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 19px;
+  left: 20px;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+.nhs-destination-detail-copy h2 {
+  margin: 16px 0 20px;
+  color: var(--ink);
+  font-size: clamp(38px, 4.6vw, 60px);
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: .98;
+}
+
+.nhs-destination-detail-copy h2 em { color: var(--blue); font-style: normal; }
+.nhs-destination-detail-copy p {
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.nhs-destination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 27px;
+}
+
+.nhs-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 34px;
+  color: var(--slate);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.nhs-back-link:hover { color: var(--blue); }
+
+.nhs-destination-note {
+  position: relative;
+  display: flex;
+  min-height: 190px;
+  grid-column: 1 / -1;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 24px;
+  border: 0;
+  isolation: isolate;
+  background: #152b3d;
+}
+
+.nhs-destination-note img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-fit: cover;
+}
+
+.nhs-destination-note::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(6,19,31,.78), rgba(6,19,31,.2));
+  content: "";
+}
+
+.nhs-destination-note span {
+  max-width: 650px;
+  color: rgba(255,255,255,.9);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.nhs-about-intro,
+.nhs-contact-layout {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  align-items: start;
+  gap: clamp(34px, 7vw, 96px);
+}
+
+.nhs-about-copy p {
+  margin: 0 0 18px;
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.nhs-about-copy .button { margin-top: 10px; }
+
+.nhs-principles-section { background: #e9eff0; }
+.nhs-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 13px;
+}
+
+.nhs-principle-card {
+  min-height: 270px;
+  padding: 23px;
+  border: 1px solid #d7e0e2;
+  background: rgba(252,251,248,.72);
+  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.nhs-principle-card:hover {
+  transform: translateY(-4px);
+  background: var(--paper);
+  box-shadow: 0 18px 38px rgba(17,24,32,.07);
+}
+
+.nhs-principle-number {
+  display: block;
+  margin-bottom: 35px;
+  color: #8b9aa2;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.nhs-principle-card > svg { color: var(--blue); }
+.nhs-principle-card h2 {
+  margin: 22px 0 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+.nhs-principle-card p {
+  margin: 0;
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.nhs-contact-card {
+  padding: clamp(26px, 4vw, 42px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 18px 48px rgba(17,24,32,.06);
+}
+
+.nhs-contact-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 26px;
+  border: 1px solid rgba(23,105,232,.22);
+  border-radius: 50%;
+  color: var(--blue);
+  background: #edf3f6;
+}
+
+.nhs-contact-card h2 {
+  margin: 11px 0 8px;
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+
+.nhs-contact-email {
+  display: inline-block;
+  margin: 0 0 13px;
+  color: var(--blue-deep);
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.nhs-contact-card p {
+  margin: 0 0 23px;
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.nhs-operator-note {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.nhs-operator-note > svg { color: var(--blue); }
+.nhs-operator-note p {
+  margin: 0;
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.nhs-guide-grid { scroll-margin-top: 125px; }
+.nhs-story-grid .article-card { min-width: 0; }
+
+@media (max-width: 900px) {
+  .nhs-destination-detail,
+  .nhs-about-intro,
+  .nhs-contact-layout { grid-template-columns: 1fr; }
+  .nhs-destination-detail-image { min-height: 390px; }
+  .nhs-principles-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .nhs-operator-note { grid-template-columns: auto 1fr; }
+  .nhs-operator-note .dark-text-link { grid-column: 2; }
+}
+
+@media (max-width: 560px) {
+  .nhs-destination-detail-image { min-height: 290px; }
+  .nhs-principles-grid { grid-template-columns: 1fr; }
+  .nhs-principle-card { min-height: 210px; }
+  .nhs-operator-note { grid-template-columns: 1fr; gap: 12px; padding: 19px; }
+  .nhs-operator-note .dark-text-link { grid-column: auto; }
+  .nhs-destination-actions { align-items: flex-start; flex-direction: column; }
+}

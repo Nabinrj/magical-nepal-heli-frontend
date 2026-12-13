@@ -1,86 +1,83 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
-import { company, legalPages } from "@/data/gw";
+import { ArrowUpRight, Mail, MountainSnow } from "lucide-react";
 
 const footerGroups = [
   {
     title: "Explore",
     links: [
       ["Destinations", "/destinations"],
-      ["Holiday packages", "/packages"],
-      ["Activities", "/activities"],
-      ["Our services", "/our-services"],
+      ["Travel guides", "/guides"],
+      ["Companies & operators", "/companies"],
     ],
   },
   {
-    title: "Company",
+    title: "Discover",
     links: [
-      ["About us", "/about"],
-      ["Blog", "/blog"],
-      ["B2B partner", "/b2b-partner"],
+      ["Stories & articles", "/blog"],
+      ["Himalayan gallery", "/gallery"],
+      ["Pilgrimage travel", "/guides#pilgrimage"],
+    ],
+  },
+  {
+    title: "Platform",
+    links: [
+      ["How it works", "/about"],
       ["Contact", "/contact"],
-    ],
-  },
-  {
-    title: "Plan with us",
-    links: [
-      ["Plan your trip", "/plan-your-trip"],
-      ["Flight booking", "/flight"],
-      ["Car rental", "/car-rental"],
-      ["FAQs", "/frequently-asked-question"],
     ],
   },
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer gw-footer">
-      <div className="page-container gw-footer-top">
-        <div className="gw-footer-brand">
-          <Link href="/" className="footer-brand-logo" aria-label={`${company.name} home`}>
-            <Image src={company.footerLogo} alt={company.name} width={230} height={60} className="footer-logo-image" />
+    <footer className="nhs-site-footer">
+      <div className="page-container nhs-footer-main">
+        <div className="nhs-footer-brand">
+          <Link href="/" className="nhs-brand nhs-brand--footer" aria-label="Nepal Heli Services home">
+            <span className="nhs-brand-mark" aria-hidden="true">
+              <MountainSnow size={25} strokeWidth={1.35} />
+            </span>
+            <span className="nhs-brand-wordmark">
+              <strong>NEPAL HELI SERVICES</strong>
+              <small>HIMALAYAN AVIATION GUIDE</small>
+            </span>
           </Link>
-          <p>{company.intro}</p>
-          <ul className="gw-footer-contact">
-            <li><MapPin size={15} /> {company.address}</li>
-            <li><Phone size={15} /> {company.phones.join(" · ")}</li>
-            <li><Mail size={15} /> <a href={`mailto:${company.email}`}>{company.email}</a></li>
-          </ul>
-          <div className="gw-footer-socials">
-            <a href={company.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={16} /></a>
-            <a href={company.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a>
-            <a href={company.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={16} /></a>
-          </div>
+          <p>
+            An independent starting point for exploring Nepal&apos;s helicopter travel
+            landscape through destination information, practical guides and company listings.
+          </p>
+          <a className="nhs-footer-email" href="mailto:info@nepalheliservices.com">
+            <Mail size={15} /> info@nepalheliservices.com
+          </a>
         </div>
 
         {footerGroups.map((group) => (
-          <div className="footer-link-group" key={group.title}>
-            <h3>{group.title}</h3>
-            {group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          <div className="nhs-footer-group" key={group.title}>
+            <h2>{group.title}</h2>
+            {group.links.map(([label, href]) => (
+              <Link key={href} href={href}>{label}</Link>
+            ))}
           </div>
         ))}
 
-        <div className="gw-footer-cta">
-          <span className="eyebrow eyebrow-light">Start planning</span>
-          <h3>Ready for your next Himalayan adventure?</h3>
-          <Link href="/plan-your-trip" className="gw-footer-cta-link">
-            Build my trip <ArrowUpRight size={16} />
+        <div className="nhs-footer-note">
+          <span className="eyebrow eyebrow-light">A note on the platform</span>
+          <h2>Research first.<br /><em>Confirm directly.</em></h2>
+          <p>
+            Nepal Heli Services is not a helicopter operator, booking agent or safety
+            certification body. Listings are informational and are not endorsements.
+          </p>
+          <Link href="/companies" className="nhs-footer-cta">
+            Browse company information <ArrowUpRight size={15} />
           </Link>
-          <a href={company.whatsappUrl} target="_blank" rel="noreferrer" className="gw-footer-whatsapp">
-            Chat on WhatsApp
-          </a>
         </div>
       </div>
 
-      <div className="page-container footer-bottom gw-footer-bottom">
-        <span>© {new Date().getFullYear()} {company.legalName}</span>
-        <div className="gw-footer-legal">
-          {legalPages.map((page) => (
-            <Link key={page.slug} href={`/page/${page.slug}`}>{page.title}</Link>
-          ))}
-        </div>
-        <span>{company.tagline} · Since 1998</span>
+      <div className="page-container nhs-footer-bottom">
+        <span>© {new Date().getFullYear()} Nepal Heli Services</span>
+        <span>Independent information &amp; discovery · Kathmandu, Nepal</span>
+        <a href="https://nepalheliservices.com" target="_blank" rel="noreferrer">
+          Main website <ArrowUpRight size={13} />
+        </a>
       </div>
     </footer>
   );

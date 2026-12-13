@@ -7,6 +7,7 @@ import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 import "./search.css";
 import "./gw.css";
+import "./platform.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -33,19 +34,19 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://magical.nepalheliservices.com"),
   title: {
-    default: "Galaxy World Travels Services | Trekking & Tours in Nepal",
-    template: "%s | Galaxy World Travels Services",
+    default: "Nepal Heli Services | Himalayan Aviation Guide",
+    template: "%s | Nepal Heli Services",
   },
   description:
-    "Trekking, tours, expeditions, helicopter flights and holiday packages across Nepal, Bhutan, Tibet and beyond — crafted by Galaxy World Travels Services, Thamel, Kathmandu.",
-  applicationName: "Galaxy World Travels Services",
+    "An independent information and discovery platform for exploring Nepal's helicopter travel landscape, destinations, guides and company directory.",
+  applicationName: "Nepal Heli Services",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Galaxy World Travels Services",
-    title: "Galaxy World Travels Services | Travel & Tour Company In Nepal",
+    siteName: "Nepal Heli Services",
+    title: "Nepal Heli Services | Explore the Himalayan Aviation Landscape",
     description:
-      "Handcrafted treks, tours and Himalayan adventures with 26 years of experience. Plan your journey with Galaxy World Travels Services.",
+      "Explore destination stories, practical travel guidance and independent company information for helicopter travel in Nepal.",
   },
   robots: { index: false, follow: true },
 };
@@ -53,13 +54,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f3f0e8",
+  themeColor: "#0c1b2a",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${manrope.variable} ${dmMono.variable}`}>
+      <body className={[cormorant.variable, manrope.variable, dmMono.variable].join(" ")}>
         <LazyMotion features={domAnimation} strict>
           <a className="skip-link" href="#main-content">Skip to content</a>
           <SiteHeader />

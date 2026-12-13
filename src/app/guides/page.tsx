@@ -1,17 +1,44 @@
 import InnerHero from "@/components/inner-hero";
 import { editorialImages } from "@/data/platform";
-import { BookOpen, MountainSnow, ShieldCheck, Wallet, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BookOpen, MountainSnow, ShieldCheck, Wallet, Sparkles, Compass } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
   title: "Travel Guides",
-  description: "Travel, cost, safety, and destination guides for helicopter journeys in Nepal.",
+  description: "Destination, preparation, cost and safety guides for researching helicopter travel in Nepal.",
 };
 
 const grouped = [
-  { id: "travel", title: "Travel guide", text: "Seasonality, preparation, itinerary planning, and questions to raise before contacting a travel company.", icon: BookOpen, href: "https://nepalheliservices.com/blog/best-time-for-helicopter-tours-nepal" },
-  { id: "cost", title: "Cost guide", text: "Understand the factors that influence quotations, the difference between shared and private arrangements, and what inclusions to compare.", icon: Wallet, href: "https://nepalheliservices.com/blog/everest-helicopter-tour-cost-2026" },
-  { id: "safety", title: "Safety & regulations", text: "Read general information about weather, passenger preparation, licensing questions, and the importance of confirming details with operators.", icon: ShieldCheck, href: "https://nepalheliservices.com/blog" },
+  {
+    id: "travel",
+    title: "Travel preparation",
+    text: "Seasonality, trip preparation, itinerary planning and questions to raise before contacting a company.",
+    icon: BookOpen,
+  },
+  {
+    id: "cost",
+    title: "Costs & quotations",
+    text: "Understand the factors that influence quotations, group arrangements and the inclusions worth comparing.",
+    icon: Wallet,
+  },
+  {
+    id: "safety",
+    title: "Safety & regulations",
+    text: "Read general information about weather, passenger preparation, licensing questions and regulatory context.",
+    icon: ShieldCheck,
+  },
+  {
+    id: "pilgrimage",
+    title: "Pilgrimage journeys",
+    text: "Explore Himalayan pilgrimage destinations, travel traditions and the practical questions to confirm for a visit.",
+    icon: Sparkles,
+  },
+  {
+    id: "heli-trekking",
+    title: "Heli-trekking",
+    text: "Understand trek-and-fly concepts, mountain logistics and the difference between a destination guide and a confirmed service.",
+    icon: Compass,
+  },
 ];
 
 export default function GuidesPage() {
@@ -28,9 +55,13 @@ export default function GuidesPage() {
           <div className="interior-intro">
             <span className="eyebrow">KNOW BEFORE YOU GO</span>
             <h2>Start informed.<br /><em>Then speak to the operator.</em></h2>
-            <p>Use these guides as background information. Operational and regulatory details change; confirm the current requirements with the relevant authorities and operator.</p>
+            <p>
+              Use these guides as background information. Operational and regulatory
+              details change; confirm current requirements with the relevant authorities
+              and the operator responsible for your trip.
+            </p>
           </div>
-          <div className="topic-grid">
+          <div className="topic-grid nhs-guide-grid">
             {grouped.map((item) => {
               const Icon = item.icon;
               return (
@@ -38,13 +69,17 @@ export default function GuidesPage() {
                   <Icon size={25} strokeWidth={1.5} />
                   <h2>{item.title}</h2>
                   <p>{item.text}</p>
-                  <a className="destination-card-link" href={item.href} target="_blank" rel="noreferrer">Explore articles <ArrowUpRight size={14} /></a>
+                  <a className="destination-card-link" href="https://nepalheliservices.com/blog" target="_blank" rel="noreferrer">
+                    Explore related articles <ArrowUpRight size={14} />
+                  </a>
                 </article>
               );
             })}
           </div>
           <div style={{ marginTop: 35 }}>
-            <Link href="/destinations" className="dark-text-link"><MountainSnow size={17} /> Browse destination guides</Link>
+            <Link href="/destinations" className="dark-text-link">
+              <MountainSnow size={17} /> Browse destination guides
+            </Link>
           </div>
         </div>
       </section>

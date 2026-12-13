@@ -14,7 +14,8 @@ export default function WorldStage() {
   const [active, setActive] = useState(true);
 
   useEffect(() => {
-    setMounted(true);
+    const frame = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export default function WorldStage() {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
