@@ -13,7 +13,11 @@ type SearchResult = {
   type: string;
 };
 
-export default function SiteSearch() {
+type SiteSearchProps = {
+  variant?: "icon" | "field";
+};
+
+export default function SiteSearch({ variant = "icon" }: SiteSearchProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -46,19 +50,26 @@ export default function SiteSearch() {
   }, [query]);
 
   return (
-    <div className="site-search">
+    <div className={"site-search" + (variant === "field" ? " site-search-field" : "")}>
       <button
-        className="search-trigger"
+        className={variant === "field" ? "search-field" : "search-trigger"}
         type="button"
         aria-label={open ? "Close search" : "Search destinations and articles"}
         aria-expanded={open}
         aria-controls="site-search-panel"
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? <X size={17} /> : <Search size={17} />}
+        {variant === "field" ? (
+          <>
+            {open ? <X size={16} /> : <Search size={16} />}
+            <span>{open ? "Close search" : "Search destinations, guides, companies"}</span>
+          </>
+        ) : (
+          open ? <X size={17} /> : <Search size={17} />
+        )}
       </button>
       {open && (
-        <div className="search-popover" id="site-search-panel">
+        <div className={"search-popover" + (variant === "field" ? " search-popover-field" : "")} id="site-search-panel">
           <label htmlFor="site-search-input">Search destinations and guides</label>
           <input
             id="site-search-input"

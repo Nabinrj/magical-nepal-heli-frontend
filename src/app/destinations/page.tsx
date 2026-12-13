@@ -1,46 +1,49 @@
 import Image from "next/image";
 import Link from "next/link";
-import InnerHero from "@/components/inner-hero";
-import { destinations, editorialImages } from "@/data/platform";
 import { ArrowUpRight } from "lucide-react";
+import PageHero from "@/components/page-hero";
+import { company, destinations } from "@/data/gw";
 
 export const metadata = {
-  title: "Himalayan Destinations",
-  description: "Explore Nepal Heli Services destination guides and Himalayan travel stories.",
+  title: "Destinations",
+  description: "Explore Nepal, Bhutan, Tibet, the Maldives, South India and Kailash with Galaxy World Travels Services.",
 };
 
 export default function DestinationsPage() {
   return (
     <main id="main-content">
-      <InnerHero
-        eyebrow="DESTINATIONS"
-        title="The landscape is the story."
-        description="Explore destination coverage from Nepal's Himalayan regions. These are editorial guides, not confirmations of available flights or landing permissions."
-        image={editorialImages.mountainAerial}
+      <PageHero
+        eyebrow="Destinations"
+        title={<>The world, one <em>journey</em> at a time.</>}
+        description="From the high Himalaya to island shores and sacred plateaus, discover the places we know and love."
+        image={company.heroImage}
+        imageAlt="Himalayan landscape"
+        crumbs={[{ label: "Destinations" }]}
       />
-      <section className="section-pad interior-section">
+
+      <section className="gw-section gw-section--cream">
         <div className="page-container">
-          <div className="interior-intro">
-            <span className="eyebrow">EXPLORE NEPAL</span>
-            <h2>From familiar peaks<br /><em>to quieter valleys.</em></h2>
-            <p>Explore the places currently covered by the guide library. For actual flight arrangements, routes, and operating conditions, contact an appropriate company directly.</p>
+          <div className="gw-section-head">
+            <div>
+              <span className="eyebrow">Where we travel</span>
+              <h2>Choose your <em>horizon.</em></h2>
+            </div>
+            <p>Each destination page collects the trips, activities and inspiration to help you plan.</p>
           </div>
-          <div className="destination-list">
+
+          <div className="gw-dest-grid">
             {destinations.map((destination) => (
-              <article className="destination-card" key={destination.slug}>
-                <Link className="destination-card-image" href={"/destinations/" + destination.slug} aria-label={"Read about " + destination.name}>
-                  <Image src={destination.image.src} alt={destination.image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
-                </Link>
-                <div className="destination-card-body">
-                  <span className="destination-card-meta">{destination.category} / {destination.region}</span>
-                  <h2>{destination.name}</h2>
+              <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="gw-dest-card">
+                <Image src={destination.image} alt={destination.name} fill sizes="(max-width: 720px) 100vw, 33vw" />
+                <div className="gw-dest-card-body">
+                  <span className="gw-dest-card-meta">{destination.packages > 0 ? `${destination.packages} packages` : "Tailor-made"}</span>
+                  <h3>{destination.name}</h3>
                   <p>{destination.summary}</p>
-                  <Link href={"/destinations/" + destination.slug} className="destination-card-link">Explore the guide <ArrowUpRight size={15} /></Link>
+                  <span className="gw-dest-card-link">Explore {destination.name} <ArrowUpRight size={14} /></span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
-          <p className="content-disclaimer">Photography is editorial and illustrative. An image does not represent a confirmed flight route, landing location, operator, or service.</p>
         </div>
       </section>
     </main>

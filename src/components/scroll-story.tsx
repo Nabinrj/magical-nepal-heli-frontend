@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { editorialImages } from "@/data/platform";
 
 const steps = [
@@ -58,43 +58,43 @@ export default function ScrollStory() {
           <div className="journey-copy">
             <div className="section-kicker"><span>01</span> A CLEARER WAY TO EXPLORE</div>
             <div className="journey-text-stack">
-              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textOne, y: textOneY }}>
+              <m.article className="journey-step" style={reduceMotion ? undefined : { opacity: textOne, y: textOneY }}>
                 <span className="step-label">01 / DISCOVER</span>
                 <h2>Find the place<br /><em>that moves you.</em></h2>
                 <p>{steps[0].body}</p>
-              </motion.article>
-              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textTwo, y: textTwoY }}>
+              </m.article>
+              <m.article className="journey-step" style={reduceMotion ? undefined : { opacity: textTwo, y: textTwoY }}>
                 <span className="step-label">02 / UNDERSTAND</span>
                 <h2>Know what matters<br /><em>before you go.</em></h2>
                 <p>{steps[1].body}</p>
-              </motion.article>
-              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textThree, y: textThreeY }}>
+              </m.article>
+              <m.article className="journey-step" style={reduceMotion ? undefined : { opacity: textThree, y: textThreeY }}>
                 <span className="step-label">03 / EXPLORE</span>
                 <h2>Make informed<br /><em>connections.</em></h2>
                 <p>{steps[2].body}</p>
-              </motion.article>
+              </m.article>
             </div>
             <div className="journey-footer">
               <span>DESTINATIONS / KNOWLEDGE / DISCOVERY</span>
-              <motion.div className="journey-progress-track">
-                <motion.span style={{ scaleX: reduceMotion ? 1 : scrollYProgress }} />
-              </motion.div>
+              <m.div className="journey-progress-track">
+                <m.span style={{ scaleX: reduceMotion ? 1 : scrollYProgress }} />
+              </m.div>
             </div>
           </div>
 
           <div className="journey-visual">
-            <motion.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageOne, scale: imageScale }}>
+            <m.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageOne, scale: imageScale }}>
               <Image src={steps[0].image.src} alt={steps[0].image.alt} fill sizes="(max-width: 900px) 100vw, 52vw" />
               <span className="journey-image-label">{steps[0].imageLabel}</span>
-            </motion.div>
-            <motion.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageTwo, scale: imageScale }}>
+            </m.div>
+            <m.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageTwo, scale: imageScale }}>
               <Image src={steps[1].image.src} alt={steps[1].image.alt} fill sizes="(max-width: 900px) 100vw, 52vw" />
               <span className="journey-image-label">{steps[1].imageLabel}</span>
-            </motion.div>
-            <motion.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageThree, scale: imageScale }}>
+            </m.div>
+            <m.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageThree, scale: imageScale }}>
               <Image src={steps[2].image.src} alt={steps[2].image.alt} fill sizes="(max-width: 900px) 100vw, 52vw" />
               <span className="journey-image-label">{steps[2].imageLabel}</span>
-            </motion.div>
+            </m.div>
             <div className="journey-image-index"><span>NEPAL</span><span>HIMALAYAN REGION</span></div>
           </div>
         </div>

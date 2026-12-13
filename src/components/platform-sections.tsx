@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,7 +17,7 @@ import {
   TrendingUp,
   Wallet,
 } from "lucide-react";
-import { editorialImages, featuredArticles, guideCategories } from "@/data/platform";
+import { editorialImages, featuredArticles, guideCategories, destinations } from "@/data/platform";
 import ScrollStory from "@/components/scroll-story";
 
 const HelicopterScene = dynamic(() => import("@/components/helicopter-scene"), {
@@ -25,18 +25,23 @@ const HelicopterScene = dynamic(() => import("@/components/helicopter-scene"), {
   loading: () => <div className="aircraft-canvas-fallback">Preparing the illustrative 3D aircraft view…</div>,
 });
 
+const AmbientScene = dynamic(() => import("@/components/ambient-scene"), {
+  ssr: false,
+  loading: () => null,
+});
+
 function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       initial={reduceMotion ? false : { opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -49,6 +54,14 @@ const iconFor = {
   trek: Compass,
   directory: TrendingUp,
 };
+
+const galleryShots = [
+  { image: editorialImages.hero, label: "First light over the high Himalaya" },
+  { image: editorialImages.helicopterFlight, label: "A mountain flight above the snowline" },
+  { image: editorialImages.annapurnaAerial, label: "Forested ridges of the Annapurna region" },
+  { image: editorialImages.mountainAerial, label: "Aerial view across the range" },
+  { image: editorialImages.helicopterOnMountain, label: "A helicopter on a rocky slope" },
+];
 
 export function HomeIntro() {
   return (
@@ -78,6 +91,7 @@ export function HomeIntro() {
 export function CategorySection() {
   return (
     <section className="category-section section-pad" id="guides">
+      <AmbientScene />
       <div className="page-container">
         <Reveal>
           <div className="section-heading">
@@ -114,6 +128,51 @@ export function CategorySection() {
   );
 }
 
+export function DestinationShowcase() {
+  const featured = destinations.slice(0, 6);
+
+  return (
+    <section className="destination-showcase section-pad" id="destinations">
+      <AmbientScene tone="deep" />
+      <div className="page-container">
+        <Reveal>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">DESTINATIONS ACROSS THE HIMALAYA</p>
+              <h2>Where the mountains<br /><em>meet the sky.</em></h2>
+            </div>
+            <p className="section-heading-aside">
+              Regional starting points for understanding Nepal&apos;s helicopter
+              travel landscape—landscape context first, operator questions next.
+            </p>
+          </div>
+        </Reveal>
+        <div className="destination-showcase-grid">
+          {featured.map((destination, index) => (
+            <Reveal key={destination.slug} delay={index * 0.05}>
+              <Link href={`/destinations/${destination.slug}`} className="destination-tile">
+                <div className="destination-tile-image">
+                  <Image src={destination.image.src} alt={destination.image.alt} fill sizes="(max-width: 820px) 100vw, 33vw" />
+                </div>
+                <div className="destination-tile-body">
+                  <span className="destination-tile-region">{destination.region}</span>
+                  <h3>{destination.name}</h3>
+                  <span className="destination-tile-link">Destination guide <ArrowUpRight size={15} /></span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.1}>
+          <div className="destination-showcase-footer">
+            <Link href="/destinations" className="dark-text-link">View all destinations <ArrowUpRight size={16} /></Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export function AircraftShowcase() {
   const aircraftSection = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -144,7 +203,7 @@ export function AircraftShowcase() {
             </div>
           </div>
         </Reveal>
-        <motion.div
+        <m.div
           className="aircraft-feature-visual"
           style={reduceMotion ? undefined : { y: visualY, opacity: visualOpacity }}
         >
@@ -155,7 +214,7 @@ export function AircraftShowcase() {
           <div className="aircraft-visual-footer">
             <span>SCROLL-LINKED MODEL</span><span>ILLUSTRATIVE · DESKTOP / TOUCH</span>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -164,6 +223,7 @@ export function AircraftShowcase() {
 export function EditorialSection() {
   return (
     <section className="editorial-section section-pad" id="stories">
+      <AmbientScene />
       <div className="page-container">
         <Reveal>
           <div className="editorial-heading">
@@ -192,6 +252,37 @@ export function EditorialSection() {
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function GalleryStrip() {
+  return (
+    <section className="gallery-strip" id="gallery">
+      <div className="page-container">
+        <Reveal>
+          <div className="gallery-strip-heading">
+            <div>
+              <p className="eyebrow eyebrow-light">THE VIEW FROM ABOVE</p>
+              <h2>Nepal,<br /><em>seen from altitude.</em></h2>
+            </div>
+            <Link href="/gallery" className="closing-text-link">Open the gallery <ArrowUpRight size={16} /></Link>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <div className="gallery-strip-grid">
+            {galleryShots.map((shot, index) => (
+              <figure key={shot.label} className={"gallery-strip-tile" + (index === 0 ? " is-feature" : "")}>
+                <Image src={shot.image.src} alt={shot.image.alt} fill sizes="(max-width: 820px) 100vw, 33vw" />
+                <figcaption>{shot.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
+        <p className="gallery-strip-note">
+          Editorial photography. Images are placeholders and do not represent a specific operator, route, or aircraft.
+        </p>
       </div>
     </section>
   );

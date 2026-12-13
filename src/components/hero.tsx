@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, MoveUpRight } from "lucide-react";
 import { editorialImages } from "@/data/platform";
 
 export default function Hero() {
@@ -16,45 +15,62 @@ export default function Hero() {
           className="hero-image"
         />
       </div>
-      <div className="hero-overlay" />
+      <div className="hero-overlay" aria-hidden="true" />
+      <div className="hero-atmosphere" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
-      <div className="page-container hero-inner">
-        <div className="hero-topline">
-          <span>NEPAL / HIMALAYAS</span>
-          <span>INDEPENDENT TRAVEL INFORMATION</span>
-        </div>
-        <div className="hero-copy">
-          <p className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> THE HIMALAYAN AVIATION GUIDE</p>
-          <h1>
-            The Himalayas.
-            <span>From a different</span>
-            <em>perspective.</em>
-          </h1>
-          <p className="hero-summary">
-            Discover destinations, understand the details, and explore Nepal’s helicopter
-            travel landscape through independent guides and company information.
+      <div className="hero-nav-ambient" aria-hidden="true" />
+
+      <div className="hero-stage">
+        <div className="hero-stack">
+          <p className="hero-eyebrow">
+            Nepal Heli Services · Private Journeys · Rare Expeditions
           </p>
-          <div className="hero-actions">
-            <Link className="button button-blue" href="/destinations">
-              Explore destinations <MoveUpRight size={16} />
-            </Link>
-            <Link className="hero-secondary-link" href="/companies">
-              Discover companies <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-        <div className="hero-side-note">
-          <span className="hero-side-line" />
-          <span>THE MOUNTAINS, SEEN DIFFERENTLY</span>
-        </div>
-        <div className="hero-bottomline">
-          <span>01 — DESTINATIONS · GUIDES · DIRECTORY</span>
-          <a href="#journey" className="scroll-cue">
-            SCROLL TO EXPLORE <ArrowDown size={14} />
-          </a>
-          <span>27°42′N / 85°19′E</span>
+
+          <h1 className="hero-headline">
+            <span className="hero-headline-line hero-headline-line-ivory">
+              Travel Beyond
+            </span>
+            <span className="hero-headline-line hero-headline-line-gold">
+              The Ordinary.
+            </span>
+          </h1>
+
+          <p className="hero-description">
+            Private journeys shaped around remarkable places
+            <span className="hero-description-line">
+              rare Himalayan encounters and the quiet spaces between them.
+            </span>
+          </p>
+
+          <Link href="/destinations" className="hero-cta">
+            <span className="hero-cta-arc" aria-hidden="true" />
+            <span className="hero-cta-shimmer" aria-hidden="true" />
+            <span className="hero-cta-label">Discover Our Journeys</span>
+            <svg className="hero-cta-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M6 3.5L10.5 8L6 12.5"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
         </div>
       </div>
+
+      <a href="#journey" className="hero-scroll-cue">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M8 3v10M3.5 8.5L8 13l4.5-4.5"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </a>
     </section>
   );
 }

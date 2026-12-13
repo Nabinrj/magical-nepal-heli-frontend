@@ -1,50 +1,57 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MountainSnow } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { company, legalPages } from "@/data/gw";
 
 const footerGroups = [
   {
     title: "Explore",
     links: [
       ["Destinations", "/destinations"],
-      ["Travel guides", "/guides"],
-      ["Pilgrimage tours", "/pilgrimage-tours"],
-      ["Heli trekking", "/heli-trekking"],
+      ["Holiday packages", "/packages"],
+      ["Activities", "/activities"],
+      ["Our services", "/our-services"],
     ],
   },
   {
-    title: "Discover",
+    title: "Company",
     links: [
-      ["Companies & operators", "/companies"],
-      ["Latest articles", "/blog"],
-      ["FAQs", "/faq"],
-      ["Gallery", "/gallery"],
-    ],
-  },
-  {
-    title: "For companies",
-    links: [
-      ["List your agency", "/list-your-agency"],
-      ["Guest publishing", "/guest-blog"],
-      ["About the platform", "/about"],
+      ["About us", "/about"],
+      ["Blog", "/blog"],
+      ["B2B partner", "/b2b-partner"],
       ["Contact", "/contact"],
+    ],
+  },
+  {
+    title: "Plan with us",
+    links: [
+      ["Plan your trip", "/plan-your-trip"],
+      ["Flight booking", "/flight"],
+      ["Car rental", "/car-rental"],
+      ["FAQs", "/frequently-asked-question"],
     ],
   },
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="page-container footer-top">
-        <div className="footer-brand-column">
-          <Link href="/" className="brand footer-brand" aria-label="Nepal Heli Services home">
-            <span className="brand-mark"><MountainSnow size={23} strokeWidth={1.5} /></span>
-            <span className="brand-wordmark"><strong>NEPAL HELI</strong><small>SERVICES</small></span>
+    <footer className="site-footer gw-footer">
+      <div className="page-container gw-footer-top">
+        <div className="gw-footer-brand">
+          <Link href="/" className="footer-brand-logo" aria-label={`${company.name} home`}>
+            <Image src={company.footerLogo} alt={company.name} width={230} height={60} className="footer-logo-image" />
           </Link>
-          <p>
-            An independent information and discovery platform for Nepal’s helicopter
-            travel landscape, destinations, operators, and practical guides.
-          </p>
-          <a href="mailto:info@nepalheliservices.com" className="footer-email">info@nepalheliservices.com <ArrowUpRight size={14} /></a>
+          <p>{company.intro}</p>
+          <ul className="gw-footer-contact">
+            <li><MapPin size={15} /> {company.address}</li>
+            <li><Phone size={15} /> {company.phones.join(" · ")}</li>
+            <li><Mail size={15} /> <a href={`mailto:${company.email}`}>{company.email}</a></li>
+          </ul>
+          <div className="gw-footer-socials">
+            <a href={company.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={16} /></a>
+            <a href={company.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a>
+            <a href={company.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={16} /></a>
+          </div>
         </div>
 
         {footerGroups.map((group) => (
@@ -53,11 +60,27 @@ export default function SiteFooter() {
             {group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </div>
         ))}
+
+        <div className="gw-footer-cta">
+          <span className="eyebrow eyebrow-light">Start planning</span>
+          <h3>Ready for your next Himalayan adventure?</h3>
+          <Link href="/plan-your-trip" className="gw-footer-cta-link">
+            Build my trip <ArrowUpRight size={16} />
+          </Link>
+          <a href={company.whatsappUrl} target="_blank" rel="noreferrer" className="gw-footer-whatsapp">
+            Chat on WhatsApp
+          </a>
+        </div>
       </div>
-      <div className="page-container footer-bottom">
-        <span>© {new Date().getFullYear()} Nepal Heli Services</span>
-        <span>Kathmandu, Nepal</span>
-        <span>Independent information. Direct arrangements with listed companies.</span>
+
+      <div className="page-container footer-bottom gw-footer-bottom">
+        <span>© {new Date().getFullYear()} {company.legalName}</span>
+        <div className="gw-footer-legal">
+          {legalPages.map((page) => (
+            <Link key={page.slug} href={`/page/${page.slug}`}>{page.title}</Link>
+          ))}
+        </div>
+        <span>{company.tagline} · Since 1998</span>
       </div>
     </footer>
   );
