@@ -36,9 +36,6 @@ export default async function PackageDetailPage({ params }: Props) {
     { label: "Destination", value: item.country },
     { label: "Duration", value: `${item.days} Days` },
     { label: "Activity", value: activity?.title ?? "Tour" },
-    { label: "Trip Difficulty", value: "Moderate" },
-    { label: "Accommodation", value: "Hotel & teahouse" },
-    { label: "Best Time", value: "Mar–May / Sep–Nov" },
   ];
 
   return (
@@ -152,18 +149,18 @@ export default async function PackageDetailPage({ params }: Props) {
             )}
 
             <div className="note-box">
-              Itineraries, prices and availability are confirmed directly with our team at the time of
-              booking. Mountain weather, permits and local conditions may require small adjustments.
+              Treat this itinerary as a planning outline until the company confirms the details for
+              your dates. Before paying, request a current written quotation, named suppliers,
+              guide and permit arrangements, inclusions and exclusions, and the cancellation or
+              change terms. Weather, access and local conditions can affect mountain travel.
             </div>
           </div>
 
           <aside className="trip-sidebar">
             <div className="price-box">
-              <span className="price-box-label">From</span>
-              <strong className={"price-box-price" + (item.price === null ? " is-request" : "")}>
-                {formatPrice(item.price)}
-              </strong>
-              <span className="price-box-sub">per person · twin sharing</span>
+              <span className="price-box-label">Current quotation</span>
+              <strong className="price-box-price is-request">{formatPrice(item.price)}</strong>
+              <span className="price-box-sub">Confirm total cost for your dates and group.</span>
               <div className="price-box-actions">
                 <Link href="/plan-your-trip" className="gw-btn-light">Plan this trip <ArrowUpRight size={14} /></Link>
                 <Link href="/contact" className="gw-btn-outline">Ask a question</Link>
@@ -185,7 +182,7 @@ export default async function PackageDetailPage({ params }: Props) {
 
             <div className="sidebar-card">
               <h3>Need help deciding?</h3>
-              <p className="sidebar-help">Speak with a local specialist and we will tailor this trip around your dates and budget.</p>
+              <p className="sidebar-help">Ask for the current route, supplier details, inclusions, exclusions and booking terms that apply to your dates.</p>
               <Link href="/contact" className="gw-link">Talk to us <ArrowUpRight size={14} /></Link>
             </div>
           </aside>
