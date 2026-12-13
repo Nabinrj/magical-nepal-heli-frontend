@@ -1,13 +1,13 @@
 import Hero from "@/components/hero";
 import {
-  AircraftShowcase,
-  CategorySection,
   ClosingSection,
-  DirectorySection,
-  EditorialSection,
+  FeaturedPackages,
   HomeIntro,
-  JourneySection,
+  EditorialSection,
+  TravelCategories,
+  TrustSection,
 } from "@/components/platform-sections";
+import JourneySection from "@/components/scroll-story";
 
 export default function HomePage() {
   return (
@@ -15,10 +15,10 @@ export default function HomePage() {
       <Hero />
       <JourneySection />
       <HomeIntro />
-      <CategorySection />
-      <AircraftShowcase />
+      <TravelCategories />
+      <FeaturedPackages />
+      <TrustSection />
       <EditorialSection />
-      <DirectorySection />
       <ClosingSection />
     </main>
   );
