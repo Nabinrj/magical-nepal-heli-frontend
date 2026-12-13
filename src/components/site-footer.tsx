@@ -25,8 +25,8 @@ const footerGroups = [
     links: [
       ["About us", "/about"],
       ["Contact", "/contact"],
-      ["Privacy information", "/privacy"],
-      ["Terms & conditions", "/terms"],
+      ["Travel FAQs", "/faq"],
+      ["Get in touch", "/contact"],
     ],
   },
 ];
@@ -50,7 +50,7 @@ export default function SiteFooter() {
         {footerGroups.map((group) => (
           <div className="footer-link-group" key={group.title}>
             <h3>{group.title}</h3>
-            {group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+            {group.links.map(([label, href], index) => <Link key={group.title + index} href={href}>{label}</Link>)}
           </div>
         ))}
       </div>
