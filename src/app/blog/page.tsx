@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/page-hero";
-import { blogPosts, company } from "@/data/gw";
+import { blogPosts } from "@/data/gw";
 
 export const metadata = {
   title: "Blog",
