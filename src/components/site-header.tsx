@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Menu, MountainSnow, X } from "lucide-react";
+import { ArrowUpRight, Menu, Orbit, X } from "lucide-react";
 import SiteSearch from "@/components/site-search";
 
 const links = [
   { label: "Destinations", href: "/destinations" },
-  { label: "Travel guides", href: "/guides" },
-  { label: "Companies", href: "/companies" },
-  { label: "Pilgrimage", href: "/pilgrimage-tours" },
-  { label: "Heli trekking", href: "/heli-trekking" },
+  { label: "Packages", href: "/packages" },
+  { label: "Travel styles", href: "/guides" },
+  { label: "Travel journal", href: "/blog" },
+  { label: "About", href: "/about" },
 ];
 
 export default function SiteHeader() {
@@ -20,15 +20,15 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-pill page-container">
-        <Link href="/" className="brand" aria-label="Nepal Heli Services home" onClick={close}>
-          <span className="brand-mark"><MountainSnow size={22} strokeWidth={1.6} /></span>
-          <span className="brand-wordmark"><strong>NEPAL HELI</strong><small>SERVICES</small></span>
+        <Link href="/" className="brand" aria-label="Galaxy World Travels Services home" onClick={close}>
+          <span className="brand-mark"><Orbit size={22} strokeWidth={1.5} /></span>
+          <span className="brand-wordmark"><strong>GALAXY WORLD</strong><small>TRAVELS SERVICES</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </nav>
         <SiteSearch />
-        <Link href="/list-your-agency" className="header-action">List your agency <ArrowUpRight size={15} /></Link>
+        <Link href="/contact" className="header-action">Plan your trip <ArrowUpRight size={15} /></Link>
         <button
           className="mobile-menu-button"
           type="button"
@@ -43,10 +43,9 @@ export default function SiteHeader() {
       <div className={"mobile-nav-panel" + (open ? " is-open" : "")} id="mobile-navigation" aria-hidden={!open}>
         <nav aria-label="Mobile navigation">
           {links.map((item) => <Link key={item.href} href={item.href} onClick={close} tabIndex={open ? 0 : -1}>{item.label}</Link>)}
-          <Link href="/blog" onClick={close} tabIndex={open ? 0 : -1}>News & articles</Link>
-          <Link href="/about" onClick={close} tabIndex={open ? 0 : -1}>About the platform</Link>
+          <Link href="/faq" onClick={close} tabIndex={open ? 0 : -1}>FAQs</Link>
           <Link href="/contact" onClick={close} tabIndex={open ? 0 : -1}>Contact</Link>
-          <Link href="/list-your-agency" className="mobile-nav-cta" onClick={close} tabIndex={open ? 0 : -1}>List your agency <ArrowUpRight size={16} /></Link>
+          <Link href="/contact" className="mobile-nav-cta" onClick={close} tabIndex={open ? 0 : -1}>Plan your trip <ArrowUpRight size={16} /></Link>
         </nav>
       </div>
     </header>
