@@ -7,6 +7,7 @@ import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 import "./search.css";
 import "./gw.css";
+import "./premium.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -33,19 +34,19 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://magical.nepalheliservices.com"),
   title: {
-    default: "Galaxy World Travels Services | Trekking & Tours in Nepal",
+    default: "Galaxy World Travels Services | Nepal Tours & Treks",
     template: "%s | Galaxy World Travels Services",
   },
   description:
-    "Trekking, tours, expeditions, helicopter flights and holiday packages across Nepal, Bhutan, Tibet and beyond — crafted by Galaxy World Travels Services, Thamel, Kathmandu.",
+    "Explore trekking, cultural tours, wildlife journeys and Himalayan travel ideas from Galaxy World Travels Services in Kathmandu, Nepal.",
   applicationName: "Galaxy World Travels Services",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Galaxy World Travels Services",
-    title: "Galaxy World Travels Services | Travel & Tour Company In Nepal",
+    title: "Galaxy World Travels Services | Journeys in Nepal",
     description:
-      "Handcrafted treks, tours and Himalayan adventures with 26 years of experience. Plan your journey with Galaxy World Travels Services.",
+      "Explore destinations and trip ideas, then request a current itinerary and quotation for your travel dates.",
   },
   robots: { index: false, follow: true },
 };
