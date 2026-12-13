@@ -57,7 +57,7 @@ export default async function PackagesPage({ searchParams }: Props) {
       <PageHero
         eyebrow="Holiday packages"
         title={<>Find your next <em>journey.</em></>}
-        description="Every itinerary below can be tailored to your dates, pace and travel style. Prices are per person, based on twin sharing."
+        description="Use these itineraries as starting points. Request a current quotation for your dates and group, with inclusions and exclusions confirmed in writing."
         image={company.heroImage}
         imageAlt="Himalayan mountains in Nepal"
         crumbs={[{ label: "Holiday Packages" }]}
