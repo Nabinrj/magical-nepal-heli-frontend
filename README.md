@@ -1,44 +1,62 @@
-# Nepal Heli Services — Cinematic Frontend
+# Galaxy World Travels Services — Cinematic Travel Frontend
 
-A Joby-inspired, Himalayan editorial and discovery website built with Next.js, React, TypeScript, Motion, and React Three Fiber.
+A premium, responsive travel discovery and package presentation frontend built with Next.js, React, TypeScript, Motion, Tailwind CSS, and selected Three.js capabilities.
 
-## Product model
+## Brand and product direction
 
-The public Nepal Heli Services website describes the business as an independent information and discovery platform. It is not a helicopter operator and does not own aircraft, employ pilots, operate flights, or process bookings. The frontend therefore focuses on destination discovery, practical guides, news, and a neutral company directory.
+- Public-facing brand: **Galaxy World Travels Services**.
+- Business scope: Nepal tours, trekking journeys, cultural experiences, wildlife and nature travel, and tailor-made travel enquiries.
+- Visual direction: cinematic Himalayan photography, editorial typography, warm neutral surfaces, alpine blue, and restrained motion.
+- Existing header and footer component structure is retained while the brand, navigation labels, and copy are updated.
+- The homepage focuses on discovery, package selection, planning clarity, and enquiry.
 
 ## Development
 
+```bash
 npm install
 npm run dev
+```
 
 Quality checks:
 
+```bash
 npm run lint
 npm run typecheck
 npm run build
+```
 
-## Visual direction
+## Main frontend routes
 
-- Joby-inspired cinematic storytelling, pinned scroll narrative, large typography, and image showcases.
-- Original Himalayan editorial palette: cream, white, alpine blue, ink, glacier mist, and warm dusk.
-- Scroll-linked storytelling on desktop; a reduced, stacked story on mobile.
-- Illustrative 3D helicopter model and stylised terrain. The model is not an aircraft owned or operated by Nepal Heli Services.
+- `/` — cinematic homepage and travel discovery.
+- `/destinations` and `/destinations/[slug]` — destination discovery.
+- `/packages` and `/packages/[slug]` — tour and trekking catalogue and details.
+- `/guides` — practical planning checklist.
+- `/about` — company introduction and information standards.
+- `/blog` — archive preview of existing travel articles.
+- `/gallery` — editorial travel imagery.
+- `/faq` — common planning questions.
+- `/contact` — frontend enquiry preview.
 
-## Image sources
+Legacy helicopter-directory routes redirect to the corresponding travel pages so that visitors do not encounter conflicting product language.
 
-Editorial imagery is loaded from Unsplash image CDN URLs. Credits, original source pages, and license references are maintained in docs/assets/image-source-register.md. Replace these temporary editorial images with client-owned assets where available.
+## Trust and content rules
 
-## Important content rules
-
-- Do not describe the platform as a helicopter operator.
-- Do not imply that a destination card is a bookable flight or confirmed landing.
-- Directory listings are neutral informational entries, not ratings, endorsements, accreditation, or safety verification.
-- Actual arrangements must be confirmed directly with the relevant operator or agency.
-- The public parent site states that basic company listings are currently free and guest publishing is a separate commercial service. Verify these terms before launch.
-- The contact address info@nepalheliservices.com and location Kathmandu, Nepal are shown on the public parent site.
+- Do not invent company registration details, licences, association memberships, awards, office addresses, phone numbers, customer counts, reviews, or years of experience.
+- The currently published Galaxy website has displayed placeholder contact data. Approved business phone, email, physical address, registration identity, and legal entity details must be supplied by the client before launch.
+- Package names and durations in the preview are based on the existing public package catalogue and must be checked against the client's current approved catalogue.
+- Do not hardcode old package prices. Request and display current, date-specific quotations only after the client approves the pricing rules and inclusions.
+- Each live package must have an approved itinerary, accurate inclusions and exclusions, booking/payment terms, cancellation/refund policy, and responsible supplier information before publication.
+- Do not fabricate testimonials, review counts, customer photographs, or trust badges.
+- Stock/editorial images are visual placeholders, not evidence of actual trips, guides, accommodation, operators, wildlife sightings, or client relationships. Replace them with client-owned or otherwise approved assets where possible.
+- Older article dates are preserved as archive metadata. Review older advice for current accuracy before relying on it.
 
 ## Frontend-only boundary
 
-No booking engine, API submission, authentication, customer database, payment, newsletter persistence, or flight availability system is implemented.
+- The enquiry form currently performs browser validation and shows a preview notice only.
+- No booking, payment, authentication, CRM, email delivery, customer database, or live availability integration is implemented.
+- No form submission is sent or stored.
+- Noindex is intentionally retained while content and brand identity are under client review. Enable indexing only after final content, contact details, image rights, policies, and SEO metadata have been approved.
 
-The subdomain metadata is currently configured with noindex while the design is under review. Change this only after the client approves the content and deployment target.
+## Image sources
+
+See `docs/assets/image-source-register.md` for the current editorial asset register. Re-check image source pages and licenses before deployment; replace provisional photos with client-provided, authorized photography where available.
