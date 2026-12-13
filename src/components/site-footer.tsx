@@ -47,11 +47,13 @@ export default function SiteFooter() {
             <li><Phone size={15} /> {company.phones.join(" · ")}</li>
             <li><Mail size={15} /> <a href={`mailto:${company.email}`}>{company.email}</a></li>
           </ul>
-          <div className="gw-footer-socials">
-            <a href={company.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={16} /></a>
-            <a href={company.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a>
-            <a href={company.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={16} /></a>
-          </div>
+          {(company.socials.facebook || company.socials.instagram || company.socials.youtube) && (
+            <div className="gw-footer-socials">
+              {company.socials.facebook && <a href={company.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={16} /></a>}
+              {company.socials.instagram && <a href={company.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a>}
+              {company.socials.youtube && <a href={company.socials.youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={16} /></a>}
+            </div>
+          )}
         </div>
 
         {footerGroups.map((group) => (
@@ -80,7 +82,7 @@ export default function SiteFooter() {
             <Link key={page.slug} href={`/page/${page.slug}`}>{page.title}</Link>
           ))}
         </div>
-        <span>{company.tagline} · Since 1998</span>
+        <span>{company.tagline} · Thamel, Kathmandu, Nepal</span>
       </div>
     </footer>
   );
