@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { travelPackages } from "@/data/platform";
 
 type Props = { defaultTrip?: string };
@@ -17,8 +18,8 @@ export default function TripEnquiryForm({ defaultTrip = "" }: Props) {
     <div>
       {submitted && (
         <p className="form-notice" role="status">
-          Preview only: the form validated in your browser, but your details have not been sent or stored.
-          The approved contact channel will be connected during backend development.
+          Preview only: the form passed browser validation, but your details have not been sent or stored.
+          The approved company contact channel will be connected during backend development.
         </p>
       )}
       <form className="contact-form" onSubmit={handleSubmit}>
@@ -66,7 +67,7 @@ export default function TripEnquiryForm({ defaultTrip = "" }: Props) {
         </div>
       </form>
       <p className="form-preview-note">
-        This is a frontend-only form preview. Do not enter sensitive personal or payment information.
+        Frontend preview only. Do not enter sensitive personal or payment information.
         No booking, payment, or reservation is created here.
       </p>
     </div>
