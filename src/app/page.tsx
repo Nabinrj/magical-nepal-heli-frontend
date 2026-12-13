@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import PackageCard from "@/components/package-card";
 import Testimonials from "@/components/testimonials";
 import TripSearch from "@/components/trip-search";
@@ -9,7 +9,6 @@ import {
   activities,
   blogPosts,
   company,
-  companyStats,
   destinations,
   packages,
   services,
@@ -23,28 +22,36 @@ export default function HomePage() {
   return (
     <main id="main-content">
       <section className="gw-hero">
-        <Image src={company.heroImage} alt="Himalayan landscape in Nepal" fill priority sizes="100vw" className="gw-hero-media" />
-        <div className="gw-hero-overlay" />
+        <Image
+          src={company.heroImage}
+          alt="Himalayan mountain landscape in Nepal"
+          fill
+          priority
+          sizes="100vw"
+          className="gw-hero-media"
+        />
+        <div className="gw-hero-overlay" aria-hidden="true" />
         <div className="page-container gw-hero-inner">
           <div className="gw-hero-copy">
-            <span className="gw-hero-badge"><MapPin size={13} /> Thamel, Kathmandu · {company.yearsOfExperience} years</span>
-            <h1>Wonderful journeys through the <em>Himalaya.</em></h1>
+            <span className="gw-hero-badge"><MapPin size={13} /> THAMEL, KATHMANDU · NEPAL</span>
+            <p className="gw-hero-overline">GALAXY WORLD TRAVELS SERVICES</p>
+            <h1>Nepal, at your own <em>pace.</em></h1>
             <p>
-              Treks, tours, expeditions and helicopter flights across Nepal and beyond — crafted by
-              local experts and guided every step of the way.
+              From cultural visits and wildlife stays to multi-day Himalayan treks,
+              explore trip ideas and start a plan around your dates, interests and comfort.
             </p>
             <div className="gw-hero-actions">
-              <Link href="/packages" className="button button-blue">Explore packages <ArrowRight size={15} /></Link>
-              <Link href="/plan-your-trip" className="gw-btn-outline">Plan your trip</Link>
+              <Link href="/packages" className="button button-blue">
+                Explore journeys <ArrowRight size={15} />
+              </Link>
+              <Link href="/plan-your-trip" className="gw-btn-outline">
+                Plan a trip
+              </Link>
             </div>
           </div>
-          <div className="gw-hero-stats">
-            {companyStats.map((stat) => (
-              <div key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
+          <div className="gw-hero-bottom">
+            <span>DESTINATIONS / TREKKING / CULTURE / NATURE</span>
+            <span>27°42&apos; N · KATHMANDU VALLEY</span>
           </div>
         </div>
       </section>
@@ -57,11 +64,14 @@ export default function HomePage() {
         <div className="page-container">
           <div className="gw-section-head">
             <div>
-              <span className="eyebrow">Holiday packages</span>
-              <h2>Trips our travellers <em>love most.</em></h2>
+              <span className="eyebrow">Explore the collection</span>
+              <h2>Journeys worth <em>looking into.</em></h2>
             </div>
-            <p>Handpicked journeys with transparent itineraries, local guides and flexible departures.</p>
-            <Link href="/packages" className="gw-link">View all packages <ArrowUpRight size={15} /></Link>
+            <p>
+              Compare the destination, duration and trip outline. Ask for the current
+              itinerary and quotation before making a decision.
+            </p>
+            <Link href="/packages" className="gw-link">All packages <ArrowUpRight size={15} /></Link>
           </div>
           <div className="package-grid">
             {featured.map((item) => <PackageCard key={item.slug} item={item} />)}
@@ -73,30 +83,13 @@ export default function HomePage() {
         <div className="page-container">
           <div className="gw-section-head">
             <div>
-              <span className="eyebrow">Why Galaxy World Travels</span>
-              <h2>Travel with people who <em>know the trail.</em></h2>
+              <span className="eyebrow">Places to begin</span>
+              <h2>Choose a <em>region.</em></h2>
             </div>
-            <p>{company.about.headline}</p>
-          </div>
-          <div className="gw-stats">
-            {companyStats.map((stat) => (
-              <div className="gw-stat" key={stat.label}>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="gw-section gw-section--cream">
-        <div className="page-container">
-          <div className="gw-section-head">
-            <div>
-              <span className="eyebrow">Destinations</span>
-              <h2>Where will you go <em>next?</em></h2>
-            </div>
-            <p>From Himalayan trails to island escapes, discover the regions we know best.</p>
+            <p>
+              Start with the kind of landscape or culture you want to experience.
+              Final route and access details depend on your dates.
+            </p>
             <Link href="/destinations" className="gw-link">All destinations <ArrowUpRight size={15} /></Link>
           </div>
           <div className="gw-dest-grid">
@@ -104,23 +97,27 @@ export default function HomePage() {
               <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="gw-dest-card">
                 <Image src={destination.image} alt={destination.name} fill sizes="(max-width: 720px) 100vw, 33vw" />
                 <div className="gw-dest-card-body">
-                  <span className="gw-dest-card-meta">{destination.packages > 0 ? `${destination.packages} packages` : "On request"}</span>
+                  <span className="gw-dest-card-meta">
+                    {destination.packages > 0 ? `${destination.packages} listed packages` : "Tailor-made enquiries"}
+                  </span>
                   <h3>{destination.name}</h3>
                   <p>{destination.summary}</p>
-                  <span className="gw-dest-card-link">Discover {destination.name} <ArrowUpRight size={14} /></span>
+                  <span className="gw-dest-card-link">Explore the destination <ArrowUpRight size={14} /></span>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="gw-dest-grid" style={{ marginTop: 18 }}>
+          <div className="gw-dest-grid gw-dest-grid-secondary">
             {destinations.slice(3, 6).map((destination) => (
               <Link key={destination.slug} href={`/destinations/${destination.slug}`} className="gw-dest-card">
                 <Image src={destination.image} alt={destination.name} fill sizes="(max-width: 720px) 100vw, 33vw" />
                 <div className="gw-dest-card-body">
-                  <span className="gw-dest-card-meta">{destination.packages > 0 ? `${destination.packages} packages` : "On request"}</span>
+                  <span className="gw-dest-card-meta">
+                    {destination.packages > 0 ? `${destination.packages} listed packages` : "Tailor-made enquiries"}
+                  </span>
                   <h3>{destination.name}</h3>
                   <p>{destination.summary}</p>
-                  <span className="gw-dest-card-link">Discover {destination.name} <ArrowUpRight size={14} /></span>
+                  <span className="gw-dest-card-link">Explore the destination <ArrowUpRight size={14} /></span>
                 </div>
               </Link>
             ))}
@@ -128,45 +125,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="gw-section gw-section--paper">
-        <div className="page-container">
-          <div className="gw-section-head">
-            <div>
-              <span className="eyebrow">What we do</span>
-              <h2>Adventure, comfort and <em>everything between.</em></h2>
-            </div>
-            <Link href="/our-services" className="gw-link">Our services <ArrowUpRight size={15} /></Link>
+      <section className="planning-standard">
+        <div className="page-container planning-standard-layout">
+          <div className="planning-standard-intro">
+            <span className="eyebrow">Before you confirm</span>
+            <h2>Good planning is <em>specific.</em></h2>
+            <p>
+              A polished website is not enough. A useful travel decision comes from
+              knowing exactly what is being proposed and what the quotation covers.
+            </p>
+            <Link href="/guides" className="gw-link">Read the planning guide <ArrowUpRight size={15} /></Link>
           </div>
-          <div className="service-grid">
-            {services.map((service) => (
-              <Link key={service.slug} href="/our-services" className="service-card">
-                <Image src={service.image} alt={service.title} fill sizes="(max-width: 720px) 100vw, 33vw" />
-                <div className="service-card-body">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="gw-section gw-section--ink">
-        <div className="page-container">
-          <div className="gw-section-head">
-            <div>
-              <span className="eyebrow eyebrow-light">The difference</span>
-              <h2>Why travel <em>with us.</em></h2>
-            </div>
-            <p>Personal service, local knowledge and a genuine commitment to responsible travel.</p>
-          </div>
-          <div className="why-grid">
+          <div className="planning-standard-list">
             {whyChooseUs.map((item, index) => (
-              <div className="why-card" key={item.title}>
+              <article className="planning-standard-item" key={item.title}>
                 <span>0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -176,9 +154,13 @@ export default function HomePage() {
         <div className="page-container">
           <div className="gw-section-head">
             <div>
-              <span className="eyebrow">Experiences</span>
-              <h2>Find your kind of <em>adventure.</em></h2>
+              <span className="eyebrow">Ways to travel</span>
+              <h2>Find an experience that <em>fits.</em></h2>
             </div>
+            <p>
+              Browse different activities and use them as a starting point for a
+              conversation about your itinerary.
+            </p>
             <Link href="/activities" className="gw-link">All activities <ArrowUpRight size={15} /></Link>
           </div>
           <div className="gw-activity-grid">
@@ -193,16 +175,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="gw-section gw-section--paper">
+      <section className="gw-section gw-section--paper home-about-section">
+        <div className="page-container home-about-grid">
+          <div className="home-about-image">
+            <Image src={company.about.images[0]} alt="Galaxy World travel team and Himalayan journey" fill sizes="(max-width: 820px) 100vw, 48vw" />
+          </div>
+          <div className="home-about-copy">
+            <span className="eyebrow">A Kathmandu starting point</span>
+            <h2>Local context. <em>Clear arrangements.</em></h2>
+            <p>{company.about.headline}</p>
+            <p>{company.about.paragraphs[0]}</p>
+            <Link href="/about" className="gw-link">About Galaxy World <ArrowUpRight size={15} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="gw-section gw-section--paper review-source-section">
         <div className="page-container">
           <div className="gw-section-head">
             <div>
-              <span className="eyebrow">Traveller stories</span>
-              <h2>Kind words from the <em>trail.</em></h2>
+              <span className="eyebrow">Independent feedback</span>
+              <h2>Read traveller feedback <em>at its source.</em></h2>
             </div>
-            <a href={company.reviews.tripadvisor} target="_blank" rel="noreferrer" className="gw-link">
-              <Star size={13} fill="currentColor" /> Read reviews <ArrowUpRight size={15} />
-            </a>
+            <p>
+              Reviews belong to the platform where they were posted. Open the original
+              profiles to see the full context and latest feedback.
+            </p>
           </div>
           <Testimonials />
         </div>
@@ -212,13 +210,17 @@ export default function HomePage() {
         <div className="page-container">
           <div className="gw-section-head">
             <div>
-              <span className="eyebrow">Journal</span>
-              <h2>Stories &amp; travel <em>guides.</em></h2>
+              <span className="eyebrow">Field notes</span>
+              <h2>Ideas for the <em>journey.</em></h2>
             </div>
+            <p>
+              Destination notes and practical travel articles from the existing
+              Galaxy World journal.
+            </p>
             <Link href="/blog" className="gw-link">All articles <ArrowUpRight size={15} /></Link>
           </div>
           <div className="gw-article-grid">
-            {blogPosts.map((post) => (
+            {blogPosts.slice(0, 3).map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="gw-article-card">
                 <div className="gw-article-media">
                   <Image src={post.image} alt={post.title} fill sizes="(max-width: 720px) 100vw, 33vw" />
@@ -237,12 +239,12 @@ export default function HomePage() {
       <section className="gw-cta">
         <div className="page-container gw-cta-inner">
           <div>
-            <span className="eyebrow eyebrow-light">Let&apos;s begin</span>
-            <h2>Tell us your dream trip. <br /><em>We&apos;ll handle the rest.</em></h2>
+            <span className="eyebrow eyebrow-light">Start with a conversation</span>
+            <h2>Tell us what matters <em>to you.</em></h2>
           </div>
           <div className="gw-cta-actions">
-            <Link href="/plan-your-trip" className="gw-btn-light">Plan your trip <ArrowUpRight size={15} /></Link>
-            <a href={company.whatsappUrl} target="_blank" rel="noreferrer" className="gw-btn-outline">WhatsApp us</a>
+            <Link href="/plan-your-trip" className="gw-btn-light">Plan a trip <ArrowUpRight size={15} /></Link>
+            <a href={company.whatsappUrl} target="_blank" rel="noreferrer" className="gw-btn-outline">WhatsApp</a>
           </div>
         </div>
       </section>
