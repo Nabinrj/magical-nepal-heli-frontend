@@ -6,14 +6,14 @@ import { company } from "@/data/gw";
 
 export const metadata = {
   title: "Plan Your Trip",
-  description: "Tell us your dates and interests and our Kathmandu team will design a tailor-made Nepal itinerary for you.",
+  description: "Share your dates and interests to start discussing a tailor-made Nepal itinerary.",
 };
 
 const steps = [
   { title: "Tell us your idea", text: "Share your dates, group size, interests and budget. A rough idea is enough to start." },
-  { title: "We design the trip", text: "A local specialist prepares a tailored itinerary with clear inclusions and pricing." },
-  { title: "Refine together", text: "We adjust the plan until it fits — pace, comfort, activities and special requests." },
-  { title: "Travel with confidence", text: "Guides, permits, transfers and accommodation are arranged, with support throughout." },
+  { title: "Review a proposal", text: "Ask for a proposed itinerary with the route, accommodation, transport, inclusions and exclusions made clear." },
+  { title: "Resolve the details", text: "Check the dates, route, group size, current quotation, supplier arrangements and any special requests." },
+  { title: "Confirm in writing", text: "Proceed only after you have reviewed the final itinerary, payment beneficiary and applicable booking terms." },
 ];
 
 export default function PlanYourTripPage() {
@@ -22,7 +22,7 @@ export default function PlanYourTripPage() {
       <PageHero
         eyebrow="Plan your trip"
         title={<>Your journey, <em>your way.</em></>}
-        description="Tell us what you have in mind. We will craft a personalised itinerary around your dates, interests and budget."
+        description="Tell us what you have in mind. Use the details to start a conversation about dates, interests, pace and budget."
         image={company.heroImage}
         imageAlt="Himalayan journey"
         crumbs={[{ label: "Plan your trip" }]}
@@ -66,7 +66,7 @@ export default function PlanYourTripPage() {
           <div>
             <InquiryForm
               heading="Design my trip"
-              intro="The more detail you share, the better your first proposal will be. We usually reply within one working day."
+              intro="Share the outline of your trip. Your email app will open with the details ready for you to review before sending."
               subject="Tailor-made trip request"
             />
             <p style={{ margin: "16px 0 0", color: "#8a959b", fontSize: 10, lineHeight: 1.7 }}>
