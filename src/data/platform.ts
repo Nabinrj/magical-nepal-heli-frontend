@@ -130,8 +130,8 @@ export const guideCategories: GuideCategory[] = [
   { slug: "travel-guide", title: "Travel guides", eyebrow: "Plan with context", description: "Seasonality, preparation, itinerary planning, and practical travel context.", icon: "book", href: "/guides#travel" },
   { slug: "cost-guide", title: "Cost guides", eyebrow: "Understand the numbers", description: "Learn what can influence helicopter-tour pricing and what to ask when comparing quotations.", icon: "wallet", href: "/guides#cost" },
   { slug: "safety-regulations", title: "Safety & regulations", eyebrow: "Know before you go", description: "Read general information about weather, passenger preparation, and regulatory questions.", icon: "shield", href: "/guides#safety" },
-  { slug: "pilgrimage-tours", title: "Pilgrimage tours", eyebrow: "Sacred landscapes", description: "Editorial coverage of Himalayan pilgrimage destinations and travel traditions.", icon: "pilgrimage", href: "/pilgrimage-tours" },
-  { slug: "heli-trekking", title: "Heli trekking", eyebrow: "Walk further, plan smarter", description: "Guides about trek-and-fly ideas, mountain logistics, and helicopter-supported journeys.", icon: "trek", href: "/heli-trekking" },
+  { slug: "pilgrimage-tours", title: "Pilgrimage tours", eyebrow: "Sacred landscapes", description: "Editorial coverage of Himalayan pilgrimage destinations and travel traditions.", icon: "pilgrimage", href: "/guides#pilgrimage" },
+  { slug: "heli-trekking", title: "Heli trekking", eyebrow: "Walk further, plan smarter", description: "Guides about trek-and-fly ideas, mountain logistics, and helicopter-supported journeys.", icon: "trek", href: "/guides#heli-trekking" },
   { slug: "companies-operators", title: "Companies & operators", eyebrow: "Explore the directory", description: "Find neutral directory information and contact companies directly for current services.", icon: "directory", href: "/companies" },
 ];
 
@@ -180,24 +180,18 @@ export const featuredArticles: Article[] = [
     excerpt: "An editorial explanation of the factors that can influence helicopter-tour quotations and inclusions.",
     href: "https://nepalheliservices.com/blog/everest-helicopter-tour-cost-2026",
     image: editorialImages.helicopterOnMountain,
-    readTime: "3 min read",
-  },
-  {
-    title: "Everest Base Camp Helicopter Tour: The Complete Guide",
-    category: "Destinations",
-    published: "05 Sep 2026",
-    excerpt: "A destination guide to the Everest region and the practical details readers should understand.",
-    href: "https://nepalheliservices.com/blog/everest-base-camp-helicopter-tour-guide",
-    image: editorialImages.hero,
-    readTime: "Guide",
+    readTime: "5 min read",
   },
 ];
 
+export type PlatformFact = {
+  name: string;
+  value: string;
+  source: string;
+};
+
 export const platformFacts = {
-  description: "Nepal Heli Services is an independent information and discovery platform covering helicopter travel, destinations, operators, travel news, and practical guides across Nepal.",
+  directoryUrl: "https://nepalheliservices.com/companies",
   email: "info@nepalheliservices.com",
   location: "Kathmandu, Nepal",
-  mainSite: "https://nepalheliservices.com",
-  directoryUrl: "https://nepalheliservices.com/companies",
-  faqUrl: "https://nepalheliservices.com/frequently-asked-question",
 };

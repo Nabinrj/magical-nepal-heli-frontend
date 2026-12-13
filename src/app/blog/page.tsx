@@ -1,62 +1,59 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import PageHero from "@/components/page-hero";
-import { blogPosts, company } from "@/data/gw";
+import InnerHero from "@/components/inner-hero";
+import { editorialImages, featuredArticles } from "@/data/platform";
 
 export const metadata = {
-  title: "Blog",
-  description: "Travel guides, tips and Himalayan stories from Galaxy World Travels Services.",
+  title: "Stories & Travel Guides",
+  description:
+    "Read destination features, news and practical travel articles about helicopter journeys in Nepal.",
 };
 
 export default function BlogPage() {
   return (
     <main id="main-content">
-      <PageHero
-        eyebrow="Blog"
-        title={<>Stories from <em>the trail.</em></>}
-        description="Practical guides, destination inspiration and honest advice for travelling in Nepal and the Himalaya."
-        image={blogPosts[0].image}
-        imageAlt="Himalayan travel"
-        crumbs={[{ label: "Blog" }]}
+      <InnerHero
+        eyebrow="STORIES & ARTICLES"
+        title="Perspectives from the Himalayan sky."
+        description="Browse the latest articles and practical reading from the Nepal Heli Services guide library."
+        image={editorialImages.mountainAerial}
       />
 
-      <section className="gw-section gw-section--cream">
+      <section className="section-pad interior-section">
         <div className="page-container">
-          <div className="gw-section-head">
-            <div>
-              <span className="eyebrow">Latest articles</span>
-              <h2>Read, plan, <em>go.</em></h2>
-            </div>
-            <p>New guides and stories from our team in Kathmandu.</p>
+          <div className="interior-intro">
+            <span className="eyebrow">THE GUIDE LIBRARY</span>
+            <h2>Read deeper.<br /><em>Ask better questions.</em></h2>
+            <p>
+              Article cards link to their original publication pages. Dates and summaries
+              are shown as recorded in the platform&apos;s editorial data.
+            </p>
           </div>
 
-          <div className="gw-article-grid">
-            {blogPosts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} className="gw-article-card">
-                <div className="gw-article-media">
-                  <Image src={post.image} alt={post.title} fill sizes="(max-width: 720px) 100vw, 33vw" />
-                  <span className="gw-article-tag">{post.category}</span>
+          <div className="article-grid nhs-story-grid">
+            {featuredArticles.map((article) => (
+              <a
+                className="article-card"
+                key={article.href}
+                href={article.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div className="article-image">
+                  <Image
+                    src={article.image.src}
+                    alt={article.image.alt}
+                    fill
+                    sizes="(max-width: 760px) 100vw, 33vw"
+                  />
+                  <span className="article-category">{article.category}</span>
                 </div>
-                <div className="gw-article-meta"><span>{post.date}</span><span>{post.readTime}</span></div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <span className="gw-article-link">Read article <ArrowUpRight size={13} /></span>
-              </Link>
+                <div className="article-meta"><span>{article.published}</span><span>{article.readTime}</span></div>
+                <h3>{article.title}</h3>
+                <p>{article.excerpt}</p>
+                <span className="article-link">Read original article <ArrowUpRight size={15} /></span>
+              </a>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="gw-cta">
-        <div className="page-container gw-cta-inner">
-          <div>
-            <span className="eyebrow eyebrow-light">Inspired?</span>
-            <h2>Turn reading into <em>travelling.</em></h2>
-          </div>
-          <div className="gw-cta-actions">
-            <Link href="/packages" className="gw-btn-light">Browse packages <ArrowUpRight size={15} /></Link>
-            <Link href="/contact" className="gw-btn-outline">Talk to us</Link>
           </div>
         </div>
       </section>

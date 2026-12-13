@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { editorialImages } from "@/data/platform";
 
 export default function Hero() {
@@ -23,39 +24,37 @@ export default function Hero() {
       <div className="hero-stage">
         <div className="hero-stack">
           <p className="hero-eyebrow">
-            Nepal Heli Services · Private Journeys · Rare Expeditions
+            NEPAL HELI SERVICES · INDEPENDENT AVIATION GUIDE
           </p>
 
           <h1 className="hero-headline">
             <span className="hero-headline-line hero-headline-line-ivory">
-              Travel Beyond
+              See the Himalaya.
             </span>
             <span className="hero-headline-line hero-headline-line-gold">
-              The Ordinary.
+              Understand the journey.
             </span>
           </h1>
 
           <p className="hero-description">
-            Private journeys shaped around remarkable places
+            Explore Nepal&apos;s helicopter travel landscape through destination stories,
+            practical guides and independent company information.
             <span className="hero-description-line">
-              rare Himalayan encounters and the quiet spaces between them.
+              Start with context. Confirm every flight and arrangement directly with the operator.
             </span>
           </p>
 
-          <Link href="/destinations" className="hero-cta">
-            <span className="hero-cta-arc" aria-hidden="true" />
-            <span className="hero-cta-shimmer" aria-hidden="true" />
-            <span className="hero-cta-label">Discover Our Journeys</span>
-            <svg className="hero-cta-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M6 3.5L10.5 8L6 12.5"
-                stroke="currentColor"
-                strokeWidth="1.35"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+          <div className="nhs-hero-actions">
+            <Link href="/destinations" className="hero-cta">
+              <span className="hero-cta-arc" aria-hidden="true" />
+              <span className="hero-cta-shimmer" aria-hidden="true" />
+              <span className="hero-cta-label">Explore destinations</span>
+              <ArrowUpRight className="hero-cta-arrow" size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/guides" className="nhs-hero-secondary">
+              Read the travel guides
+            </Link>
+          </div>
         </div>
       </div>
 
