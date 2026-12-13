@@ -180,18 +180,24 @@ export const featuredArticles: Article[] = [
     excerpt: "An editorial explanation of the factors that can influence helicopter-tour quotations and inclusions.",
     href: "https://nepalheliservices.com/blog/everest-helicopter-tour-cost-2026",
     image: editorialImages.helicopterOnMountain,
-    readTime: "5 min read",
+    readTime: "3 min read",
+  },
+  {
+    title: "Everest Base Camp Helicopter Tour: The Complete Guide",
+    category: "Destinations",
+    published: "05 Sep 2026",
+    excerpt: "A destination guide to the Everest region and the practical details readers should understand.",
+    href: "https://nepalheliservices.com/blog/everest-base-camp-helicopter-tour-guide",
+    image: editorialImages.hero,
+    readTime: "Guide",
   },
 ];
 
-export type PlatformFact = {
-  name: string;
-  value: string;
-  source: string;
-};
-
 export const platformFacts = {
-  directoryUrl: "https://nepalheliservices.com/companies",
+  description: "Nepal Heli Services is an independent information and discovery platform covering helicopter travel, destinations, operators, travel news, and practical guides across Nepal.",
   email: "info@nepalheliservices.com",
   location: "Kathmandu, Nepal",
+  mainSite: "https://nepalheliservices.com",
+  directoryUrl: "https://nepalheliservices.com/companies",
+  faqUrl: "https://nepalheliservices.com/frequently-asked-question",
 };

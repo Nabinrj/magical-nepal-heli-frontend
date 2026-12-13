@@ -37,8 +37,8 @@ export default function DestinationsPage() {
               <article className="destination-card" key={destination.slug}>
                 <Link
                   className="destination-card-image"
-                  href={\`/destinations/\${destination.slug}\`}
-                  aria-label={\`Explore \${destination.name}\`}
+                  href={"/destinations/" + destination.slug}
+                  aria-label={"Explore " + destination.name}
                 >
                   <Image
                     src={destination.image.src}
@@ -51,7 +51,7 @@ export default function DestinationsPage() {
                   <span className="destination-card-meta">{destination.region} · {destination.category}</span>
                   <h2>{destination.name}</h2>
                   <p>{destination.summary}</p>
-                  <Link className="destination-card-link" href={\`/destinations/\${destination.slug}\`}>
+                  <Link className="destination-card-link" href={"/destinations/" + destination.slug}>
                     Read destination guide <ArrowUpRight size={14} />
                   </Link>
                 </div>

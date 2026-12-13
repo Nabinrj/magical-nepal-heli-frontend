@@ -112,6 +112,7 @@ function CameraRig({ progress, animate }: { progress: MotionValue<number>; anima
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
+  /* eslint-disable react-hooks/immutability -- React Three Fiber owns the camera render loop; per-frame camera mutation is its intended API. */
   useFrame(() => {
     const progressValue = animate ? progress.get() : 0;
     const time = animate ? performance.now() / 1000 : 0;
@@ -132,6 +133,7 @@ function CameraRig({ progress, animate }: { progress: MotionValue<number>; anima
     camera.position.z += (targetZ - camera.position.z) * 0.045;
     camera.lookAt(0, 1.4 - progressValue * 0.8, -24);
   });
+  /* eslint-enable react-hooks/immutability */
 
   return null;
 }
