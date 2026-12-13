@@ -39,7 +39,7 @@ export default function GalleryPage() {
               </figure>
             ))}
           </div>
-          <p className="content-disclaimer">Image source and photographer details are maintained in the repository's image source register. Replace editorial stock imagery with client-owned photographs where available and authorized.</p>
+          <p className="content-disclaimer">Image source and photographer details are maintained in the repository&apos;s image source register. Replace editorial stock imagery with client-owned photographs where available and authorized.</p>
         </div>
       </section>
     </main>
