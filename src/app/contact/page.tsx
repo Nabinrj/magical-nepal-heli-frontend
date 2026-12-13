@@ -1,6 +1,6 @@
 import InnerHero from "@/components/inner-hero";
 import TripEnquiryForm from "@/components/trip-enquiry-form";
-import { editorialImages } from "@/data/platform";
+import { editorialImages, travelPackages } from "@/data/platform";
 
 export const metadata = {
   title: "Contact Galaxy World Travels Services",
@@ -11,9 +11,7 @@ type Props = { searchParams?: Promise<{ trip?: string }> };
 
 export default async function ContactPage({ searchParams }: Props) {
   const params = searchParams ? await searchParams : {};
-  const selectedPackage = params.trip
-    ? params.trip.replaceAll("-", " ")
-    : "";
+  const selectedPackage = travelPackages.find((item) => item.slug === params.trip)?.title ?? "";
 
   return (
     <main id="main-content">
@@ -30,7 +28,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <h2>Good travel planning begins with a useful conversation.</h2>
             <p>Tell us what matters to you: where you want to go, how long you have, who is travelling, and what kind of experience you prefer.</p>
             <p>Before you confirm any trip, ask for a written itinerary, current quotation, inclusions and exclusions, payment schedule, and cancellation terms.</p>
-            <div className="note-box">The current frontend preview does not publish direct phone or email details because the public website currently displays placeholder contact information. Approved company contact channels must be inserted before launch.</div>
+            <div className="note-box">The current frontend preview does not publish direct phone or email details because the public website displays placeholder contact information. The client must provide approved contact channels before launch.</div>
           </div>
           <div className="contact-panel">
             <h2>Travel enquiry</h2>
