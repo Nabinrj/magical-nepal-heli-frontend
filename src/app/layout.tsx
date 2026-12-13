@@ -8,19 +8,19 @@ import "./search.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://magical.nepalheliservices.com"),
   title: {
-    default: "Nepal Heli Services | Independent Himalayan Aviation Guide",
-    template: "%s | Nepal Heli Services",
+    default: "Galaxy World Travels Services | Nepal Tours & Treks",
+    template: "%s | Galaxy World Travels Services",
   },
   description:
-    "Explore Nepal's helicopter travel landscape through destination stories, travel guides, cost information, safety resources, and an independent company directory.",
-  applicationName: "Nepal Heli Services",
+    "Explore Nepal tours, Himalayan trekking journeys, cultural experiences, and wildlife holidays with Galaxy World Travels Services.",
+  applicationName: "Galaxy World Travels Services",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Nepal Heli Services",
-    title: "Nepal Heli Services | Independent Himalayan Aviation Guide",
+    siteName: "Galaxy World Travels Services",
+    title: "Galaxy World Travels Services | Discover Nepal",
     description:
-      "Destination stories, practical guides, and independent company information for helicopter travel in Nepal.",
+      "Explore destinations, compare travel experiences, and plan a journey through Nepal.",
   },
   robots: { index: false, follow: true },
 };
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f3f0e8",
+  themeColor: "#f4f1e9",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
