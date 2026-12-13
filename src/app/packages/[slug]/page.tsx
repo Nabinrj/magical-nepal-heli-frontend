@@ -48,7 +48,7 @@ export default async function PackageDetailPage({ params }: Props) {
             <p className="package-detail-copy">Ask for the complete itinerary and check the trip duration, travel days, accommodation, meals, local transport, guide services, entry or permit fees, and any optional activities. The written quotation should clearly separate what is included from what is not included.</p>
 
             <h2 className="package-section-title">Before making payment</h2>
-            <p className="package-detail-copy">Confirm the total current price, payment schedule, cancellation and refund conditions, change policy, group size, and the company's approved payment details directly. Keep the final itinerary and booking confirmation for your records.</p>
+            <p className="package-detail-copy">Confirm the total current price, payment schedule, cancellation and refund conditions, change policy, group size, and the company&apos;s approved payment details directly. Keep the final itinerary and booking confirmation for your records.</p>
 
             <div className="note-box">This page is a frontend presentation of the package. It does not confirm live availability, a reservation, a final itinerary, or a price. Those details must be confirmed by Galaxy World Travels Services in writing.</div>
             <Link href="/packages" className="dark-text-link" style={{ marginTop: 26 }}><ArrowLeft size={15} /> Back to all journeys</Link>
