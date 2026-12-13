@@ -15,7 +15,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={<>Let&apos;s start <em>planning.</em></>}
-        description="Questions about a trip, a custom itinerary or a partnership? Our Kathmandu team is ready to help."
+        description="Questions about a trip, a custom itinerary or a partnership? Use the contact details below or prepare an email enquiry."
         image={company.about.images[0]}
         imageAlt="Kathmandu, Nepal"
         crumbs={[{ label: "Contact" }]}
@@ -78,9 +78,9 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <InquiryForm heading="Send us a message" intro="Fill in the details and our team will get back to you shortly." subject="Website enquiry" />
+            <InquiryForm heading="Send us a message" intro="Fill in the details. Your email app will open with the enquiry prepared for you to review and send." subject="Website enquiry" />
             <p style={{ margin: "16px 0 0", color: "#8a959b", fontSize: 10, lineHeight: 1.7 }}>
-              Prefer instant contact? Message us on{" "}
+              Prefer a direct contact route? Message us on{" "}
               <a href={company.whatsappUrl} target="_blank" rel="noreferrer" style={{ color: "var(--blue)" }}>WhatsApp</a>{" "}
               or review our <Link href="/frequently-asked-question" style={{ color: "var(--blue)" }}>FAQs</Link>.
             </p>
