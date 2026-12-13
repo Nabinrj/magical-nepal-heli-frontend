@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import InnerHero from "@/components/inner-hero";
 import { editorialImages, featuredArticles } from "@/data/platform";
 import { ArrowUpRight } from "lucide-react";
