@@ -16,9 +16,9 @@ export const company = {
   logo: gwImage("company/F9GIaaEq3OxOGOEv6uUHR6R4mzr0fj0K54JjCRsF.png"),
   footerLogo: gwImage("company/WK1NCC63JyNZes3auPaSdGFClI4v5UtNF7AY26d8.png"),
   address: "Thamel, Kathmandu, Nepal",
-  phones: ["+977 9851044634", "+977 9851312136"],
+  phones: ["+977 9851044634"],
   whatsapp: "9851044634",
-  whatsappUrl: "https://wa.me/9851044634?text=hello%20123",
+  whatsappUrl: "https://wa.me/9779851044634?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20a%20trip.",
   email: "galaxyworldtravels@gmail.com",
   mapUrl: "https://maps.app.goo.gl/En4fn6FMvKaSZTja8",
   reviews: {
@@ -28,24 +28,24 @@ export const company = {
       "https://www.tripadvisor.com/Attraction_Review-g293890-d13336878-Reviews-Galaxy_World_Travels_Services-Kathmandu_Kathmandu_Valley_Bagmati_Zone_Central_Re.html",
   },
   socials: {
-    facebook: "https://www.facebook.com",
-    youtube: "https://youtube.com",
-    instagram: "https://www.instagram.com",
-    twitter: "https://www.twitter.com",
+    facebook: "",
+    youtube: "",
+    instagram: "",
+    twitter: "",
   },
   video: "https://www.youtube.com/watch?v=eUpwDAnkgSM",
   about: {
-    headline: "Dream, explore and discover the world with Galaxy World Travels Services.",
+    headline: "A Kathmandu starting point for journeys across Nepal and the Himalaya.",
     paragraphs: [
-      "Our company is a leading travel company specialising in crafting exceptional trekking and expedition experiences in Nepal. Dedicated to excellence, we offer expertly organised journeys that highlight the country's natural beauty and cultural richness.",
-      "Founded with a passion for showcasing the beauty and diversity of Nepal, Galaxy World Travels Services has grown into a comprehensive travel agency offering a wide array of tours, treks and adventure packages. We craft itineraries for cultural immersion, thrilling adventure and spiritual retreats.",
-      "One of our defining features is a dedication to responsible and sustainable tourism — preserving Nepal's natural beauty and cultural heritage while engaging with local communities. From the legendary Everest Base Camp trail to the Annapurna region, our experienced guides support safe, well-planned journeys.",
-      "Customer satisfaction is at the forefront of our mission. From personalised itineraries to comfortable accommodation and reliable transportation, our team is always ready to help you customise your dream trip.",
+      "Galaxy World Travels Services is based in Thamel, Kathmandu. The published travel catalogue covers trekking, tours, cultural visits, wildlife experiences and selected mountain journeys in Nepal and nearby destinations.",
+      "The most useful trip plan begins with a conversation about dates, group size, interests, pace and comfort. A clear proposal should set out the route, overnight stops, transport, accommodation, meals, guide arrangements and the items that are not included.",
+      "Mountain itineraries can change with weather, access, permits, flight operations and local conditions. Those details should be checked for the travel dates rather than assumed from a general package description.",
+      "Before paying a deposit, ask for the complete written itinerary, a current quotation, the confirmed inclusions and exclusions, payment instructions, and the cancellation or change terms that apply to your booking.",
     ],
     values: [
-      { title: "Customized itineraries", text: "Journeys shaped around your interests, pace and preferences." },
-      { title: "Exclusive deals", text: "Carefully selected departures and seasonal offers across Nepal." },
-      { title: "Responsible tourism", text: "Eco-conscious travel that supports local communities and heritage." },
+      { title: "Clear itineraries", text: "Understand the route, duration, overnight stops and travel arrangements before you confirm." },
+      { title: "Personal planning", text: "Discuss your dates, interests, group and preferred pace before settling on an itinerary." },
+      { title: "Responsible choices", text: "Ask how local guides, accommodation providers and transport partners are involved in your trip." },
     ],
     images: [
       gwImage("company/kicuIi7jfW4zWLBiaPpqiLAy0zrvlM22lrnTiYIp.png"),
@@ -637,32 +637,6 @@ export function packagesForDestination(slug: string) {
   return packages.filter((item) => item.country.toLowerCase() === slug.replace("-", " "));
 }
 
-export type GwTestimonial = { name: string; role: string; quote: string; image: string };
-
-export const testimonials: GwTestimonial[] = [
-  {
-    name: "Yaiza Lbanze",
-    role: "Musician / Alpha",
-    image: gwImage("company/naXqMU3asqiso43v2b22wWC4NzRQIVeZSZrCk2xD.jpg"),
-    quote:
-      "I recently booked a trekking expedition with this company in Nepal and couldn't be happier with the entire experience. From the moment I contacted them, the team was responsive, knowledgeable and attentive to my needs.",
-  },
-  {
-    name: "Alexeder Tsoi",
-    role: "France",
-    image: gwImage("company/2eSPjBDBActhf6vDFCJohin56SORlzEKALM6H7OH.jpg"),
-    quote:
-      "Alexander's journey through Nepal was nothing short of awe-inspiring. From the majestic Himalayan peaks to the bustling streets of Kathmandu, every moment was filled with wonder and adventure. The kindness of the Nepalese people left a lasting impression.",
-  },
-  {
-    name: "Pierr Sehmitt",
-    role: "Traveller",
-    image: gwImage("company/tWIICJmbTyHRkCbXgFi0AfezdSsHOhbN8gqeD1ev.jpg"),
-    quote:
-      "Nepal is a dream come true! From the majestic peaks of the Himalayas to the streets of Kathmandu, every moment felt like an adventure. Trekking through the Annapurna region was undoubtedly the highlight, with breathtaking views at every turn.",
-  },
-];
-
 export type GwService = { slug: string; title: string; description: string; image: string };
 
 export const services: GwService[] = [
@@ -760,10 +734,10 @@ export const faqs = [
 ];
 
 export const whyChooseUs = [
-  { title: "Expert Guidance", text: "Get personalised advice from skilled agents who tailor trips to fit your needs perfectly." },
-  { title: "Time Efficiency", text: "Save valuable time by letting experts manage bookings, schedules and reservations." },
-  { title: "Stress Reduction", text: "Avoid the hassle of trip planning by leaving complex details to seasoned professionals." },
-  { title: "Safety & Security", text: "Travel with confidence, knowing expert support is available in unexpected situations." },
+  { title: "A clear itinerary", text: "Review the route, overnight stops, transport and day-by-day plan before agreeing to travel." },
+  { title: "A current quotation", text: "Ask for the total cost for your dates and group, with inclusions and exclusions shown separately." },
+  { title: "Trip-specific preparation", text: "Confirm the guide arrangements, permits, insurance requirements and activity conditions for your route." },
+  { title: "Written arrangements", text: "Keep the final itinerary, payment instructions and cancellation or change terms with your booking records." },
 ];
 
 export type GwLegalPage = { slug: string; title: string; intro: string; sections: { heading: string; body: string }[] };
@@ -817,12 +791,4 @@ export function getLegalPage(slug: string) {
   return legalPages.find((item) => item.slug === slug);
 }
 
-export const companyStats = [
-  { value: "26", label: "Years of Experience" },
-  { value: "30+", label: "Curated Packages" },
-  { value: "6", label: "Destinations" },
-  { value: "18", label: "Activity Types" },
-];
-
-export const formatPrice = (price: number | null) =>
-  price === null ? "Price on request" : `US$ ${price.toLocaleString("en-US")}`;
+export const formatPrice = (_price: number | null) => "Request a current quote";
