@@ -61,7 +61,7 @@ export default async function BlogDetailPage({ params }: Props) {
           <aside className="article-aside">
             <div className="sidebar-card">
               <h3>About the author</h3>
-              <p className="sidebar-help">{company.name} is a Kathmandu-based travel company with {company.yearsOfExperience} years of experience crafting Himalayan journeys.</p>
+              <p className="sidebar-help">{company.name} is based in Kathmandu. Explore the trip catalogue and contact the team for current itinerary and quotation details.</p>
               <Link href="/about" className="gw-link">About us <ArrowUpRight size={13} /></Link>
             </div>
 
