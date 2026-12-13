@@ -12,7 +12,7 @@ const links = [
   { label: "Activities", href: "/activities" },
   { label: "Our Services", href: "/our-services" },
   { label: "Company", href: "/about" },
-  { label: "Blog", href: "/blog" },
+  { label: "Journal", href: "/blog" },
 ];
 
 export default function SiteHeader() {
@@ -40,9 +40,7 @@ export default function SiteHeader() {
       <div className="header-top">
         <div className="header-utility">
           <div className="page-container header-utility-inner">
-            <span className="header-tagline">
-              Travel planning from Thamel, Kathmandu
-            </span>
+            <span className="header-tagline">Travel planning from Thamel, Kathmandu</span>
             <div className="header-utility-links">
               <a href={`tel:${company.phones[0].replace(/\s/g, "")}`}>
                 <Phone size={13} /> {company.phones[0]}
@@ -60,16 +58,11 @@ export default function SiteHeader() {
             <Link href="/" className="brand brand-logo" aria-label={`${company.name} home`} onClick={close}>
               <Image src={company.logo} alt={company.name} width={210} height={54} className="brand-logo-image" priority />
             </Link>
-
             <div className="header-contact-strip">
               <span>Thamel, Kathmandu</span>
-              <a href={company.whatsappUrl} target="_blank" rel="noreferrer">
-                WhatsApp {company.whatsapp}
-              </a>
+              <a href={company.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp {company.whatsapp}</a>
             </div>
-
             <div className="header-main-actions">
-              <> </>
               <Link href="/plan-your-trip" className="header-btn header-btn-solid">
                 Plan your trip <ArrowUpRight size={15} />
               </Link>
@@ -81,14 +74,10 @@ export default function SiteHeader() {
       <div ref={navRef} className={"header-nav" + (stuck ? " is-stuck" : "")}>
         <div className="page-container header-nav-inner">
           <nav className="main-nav" aria-label="Main navigation">
-            {links.map((item) => (
-              <Link key={item.href} href={item.href}>{item.label}</Link>
-            ))}
+            {links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
           </nav>
           <div className="header-nav-actions">
-            <Link href="/contact" className="header-nav-cta">
-              Enquire now <ArrowUpRight size={14} />
-            </Link>
+            <Link href="/contact" className="header-nav-cta">Enquire now <ArrowUpRight size={14} /></Link>
           </div>
           <button
             className="mobile-nav-toggle"
@@ -101,19 +90,14 @@ export default function SiteHeader() {
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-
         <div className={"mobile-nav-panel" + (open ? " is-open" : "")} id="mobile-navigation" aria-hidden={!open}>
           <nav aria-label="Mobile navigation">
-            {links.map((item) => (
-              <Link key={item.href} href={item.href} onClick={close} tabIndex={open ? 0 : -1}>{item.label}</Link>
-            ))}
+            {links.map((item) => <Link key={item.href} href={item.href} onClick={close} tabIndex={open ? 0 : -1}>{item.label}</Link>)}
             <Link href="/flight" onClick={close} tabIndex={open ? 0 : -1}>Flight</Link>
             <Link href="/car-rental" onClick={close} tabIndex={open ? 0 : -1}>Car rental</Link>
             <Link href="/b2b-partner" onClick={close} tabIndex={open ? 0 : -1}>B2B partner</Link>
             <Link href="/contact" onClick={close} tabIndex={open ? 0 : -1}>Contact</Link>
-            <Link href="/plan-your-trip" className="mobile-nav-cta" onClick={close} tabIndex={open ? 0 : -1}>
-              Plan your trip <ArrowUpRight size={16} />
-            </Link>
+            <Link href="/plan-your-trip" className="mobile-nav-cta" onClick={close} tabIndex={open ? 0 : -1}>Plan your trip <ArrowUpRight size={16} /></Link>
           </nav>
         </div>
       </div>
