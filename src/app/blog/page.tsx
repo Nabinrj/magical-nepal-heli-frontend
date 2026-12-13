@@ -35,7 +35,7 @@ export default function BlogPage() {
                   <small>{article.category} · {article.published}</small>
                   <h2>{article.title}</h2>
                   <p>{article.excerpt}</p>
-                  <Link href="/contact" className="destination-card-link">Ask about this journey <ArrowUpRight size={13} /></Link>
+                  <a href={article.href} target="_blank" rel="noreferrer" className="destination-card-link">Read the original article <ArrowUpRight size={13} /></a>
                 </div>
               </article>
             ))}
