@@ -1,19 +1,23 @@
 # Image Source Register
 
-The images below are public Unsplash photographs used as editorial layout assets. They are not evidence of Nepal Heli Services aircraft ownership, operations, routes, customers, or partnerships. Unsplash pages identify the photographs as free to use under the Unsplash License; retain the source page and re-check the terms before production deployment.
+All images are editorial design assets. They are not evidence of Galaxy World Travels Services' customers, tours, guides, vehicles, accommodations, partners, or current service availability. Keep the original source page and verify its current license before production deployment.
 
-| Asset | Photographer | Source page | Usage |
+| Asset | Photographer / source credit | Source page | Usage / status |
 |---|---|---|---|
-| Himalaya aerial at sunrise | Yves Alarie | https://unsplash.com/photos/snow-capped-mountains-rise-above-clouds-at-sunrise-62qybFmz4p0 | Hero, closing visual, Everest-region editorial imagery |
-| Helicopter above snow-covered mountain near Tilicho Lake | Kabi Acharya | https://unsplash.com/photos/a-helicopter-flying-over-a-snow-covered-mountain-MLs3dnLo23w | Helicopter story and experience imagery |
+| Himalayan aerial at sunrise | Yves Alarie | https://unsplash.com/photos/snow-capped-mountains-rise-above-clouds-at-sunrise-62qybFmz4p0 | Hero, closing visual, Everest-region editorial imagery; recheck license before launch |
+| Pokhara / Phewa Lake | Adil Murshed | https://unsplash.com/photos/a-boat-is-sitting-on-the-shore-of-a-lake-XzOkwCWAV6U | Destination and planning imagery; source page identified as Unsplash |
+| Kathmandu architecture | Source attribution pending | https://images.unsplash.com/photo-1618851142562-ff30d09313a9 | Provisional. Verify original source and license or replace before launch |
+| Chitwan wildlife | Unsplash contributor; name to be confirmed | https://unsplash.com/photos/rhino-and-jeep-on-a-forest-road-J0yySgR8Kok | Provisional. Verify exact source page, image identity and license before launch |
+| Helicopter above snow-covered mountain near Tilicho Lake | Kabi Acharya | https://unsplash.com/photos/a-helicopter-flying-over-a-snow-covered-mountain-MLs3dnLo23w | Legacy editorial visual; not used as proof of the travel brand's fleet or service |
 | Himalayan range from flight over Nepal | Dhruvin Pandya | https://unsplash.com/photos/a-view-of-a-mountain-range-from-an-airplane-ztS-QG0ibHk | Destination and editorial background |
-| Yellow helicopter parked on mountain slope in Nepal | Harsh Khandelwal | https://unsplash.com/photos/yellow-helicopter-on-rocky-mountain-slope-CzKLwZyxAE4 | Aircraft editorial photograph |
+| Yellow helicopter on mountain slope | Harsh Khandelwal | https://unsplash.com/photos/yellow-helicopter-on-rocky-mountain-slope-CzKLwZyxAE4 | Legacy editorial image; not used to imply ownership or operation |
 | Aerial view around Annapurna / Kaski | Kiran Awale | https://unsplash.com/photos/an-aerial-view-of-a-plane-flying-over-a-forest-zinanfBKr-g | Annapurna-region editorial imagery |
 
 ## Production requirements
-- Verify the source and license again before launch.
-- Prefer company-owned photographs where relevant.
-- Do not depict the yellow helicopter as Nepal Heli Services' own aircraft.
-- Do not use the 3D procedural model as a representation of a listed operator's fleet.
-- Do not imply that a photograph confirms a service, route, landing, or flight availability.
-- Keep photographer/source credits available in the gallery and documentation.
+
+- Confirm every image's source page, identity, attribution, and license before launch.
+- Replace provisional or unclear assets with approved images.
+- Prefer client-owned photographs with documented permission and appropriate model/property releases.
+- Do not imply that stock imagery depicts a booked trip, actual customer, named guide, specific hotel, or company-owned vehicle.
+- Do not use any aircraft image to imply Galaxy World operates aircraft.
+- Keep image credits available where required by the source license and retain this register in the repository.
