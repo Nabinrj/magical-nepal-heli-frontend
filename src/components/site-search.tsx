@@ -47,6 +47,7 @@ export default function SiteSearch() {
         label: item.title,
         description: item.category + " · " + item.published,
         href: "/blog",
+        external: true,
         type: "Journal",
       }));
 
@@ -80,10 +81,17 @@ export default function SiteSearch() {
             {query.trim().length === 0 && <p className="search-hint">Search the current destination and package preview.</p>}
             {query.trim().length > 0 && results.length === 0 && <p className="search-hint">No matching destinations or packages found.</p>}
             {results.map((result) => (
-              <Link href={result.href} key={result.type + result.href} onClick={() => setOpen(false)}>
-                <span><small>{result.type}</small><strong>{result.label}</strong><em>{result.description}</em></span>
-                <ArrowUpRight size={15} />
-              </Link>
+              result.external ? (
+                <a href={result.href} key={result.type + result.href} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+                  <span><small>{result.type}</small><strong>{result.label}</strong><em>{result.description}</em></span>
+                  <ArrowUpRight size={15} />
+                </a>
+              ) : (
+                <Link href={result.href} key={result.type + result.href} onClick={() => setOpen(false)}>
+                  <span><small>{result.type}</small><strong>{result.label}</strong><em>{result.description}</em></span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              )
             ))}
           </div>
         </div>
