@@ -1,99 +1,81 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import type { ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
+  CalendarDays,
+  CheckCircle2,
   Compass,
-  MountainSnow,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  Wallet,
+  FileCheck2,
+  MapPinned,
+  MessageCircle,
 } from "lucide-react";
-import { editorialImages, featuredArticles, guideCategories } from "@/data/platform";
-import ScrollStory from "@/components/scroll-story";
-
-const HelicopterScene = dynamic(() => import("@/components/helicopter-scene"), {
-  ssr: false,
-  loading: () => <div className="aircraft-canvas-fallback">Preparing the illustrative 3D aircraft view…</div>,
-});
+import { editorialImages, featuredArticles, guideCategories, travelPackages } from "@/data/platform";
+import type { ReactNode } from "react";
 
 function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const reduceMotion = useReducedMotion();
-
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-const iconFor = {
-  mountain: MountainSnow,
-  book: BookOpen,
-  wallet: Wallet,
-  shield: ShieldCheck,
-  pilgrimage: Sparkles,
-  trek: Compass,
-  directory: TrendingUp,
-};
+const categoryIcons = [Compass, MapPinned, CheckCircle2, FileCheck2, CalendarDays, MessageCircle];
 
 export function HomeIntro() {
   return (
     <section className="manifesto-section section-pad">
       <div className="page-container manifesto-grid">
         <Reveal>
-          <div className="section-kicker"><span>02</span> THE LANDSCAPE IS ONLY THE BEGINNING</div>
+          <div className="section-kicker"><span>02</span> THE VALUE IS IN THE DETAILS</div>
         </Reveal>
         <Reveal delay={0.08}>
           <div className="manifesto-copy">
-            <p className="eyebrow">A GUIDE TO HIMALAYAN AVIATION</p>
-            <h2>Big landscapes.<br /><em>Better-informed journeys.</em></h2>
+            <p className="eyebrow">GALAXY WORLD TRAVELS SERVICES</p>
+            <h2>A good journey starts<br /><em>with clear information.</em></h2>
             <p className="manifesto-body">
-              A helicopter journey begins long before take-off. Start with the region,
-              understand the practical details, and use independent information to
-              decide which company to contact.
+              The best trip is not just a list of places. It is a plan that makes sense
+              for your interests, time, travel style, and budget. Explore the options,
+              ask the important questions, and understand the details before you confirm.
             </p>
-            <Link href="/guides" className="dark-text-link">Explore the travel guides <ArrowUpRight size={16} /></Link>
+            <Link href="/about" className="dark-text-link">Get to know Galaxy World <ArrowUpRight size={16} /></Link>
           </div>
         </Reveal>
       </div>
-      <div className="manifesto-stamp" aria-hidden="true">NEPAL / THE HIMALAYAS / NEPAL / THE HIMALAYAS /</div>
+      <div className="manifesto-stamp" aria-hidden="true">DISCOVER NEPAL / FIND YOUR PACE / TRAVEL WITH CLARITY /</div>
     </section>
   );
 }
 
-export function CategorySection() {
+export function TravelCategories() {
   return (
-    <section className="category-section section-pad" id="guides">
+    <section className="category-section section-pad" id="travel-styles">
       <div className="page-container">
         <Reveal>
           <div className="section-heading">
             <div>
-              <p className="eyebrow">EXPLORE THE PLATFORM</p>
-              <h2>Everything starts<br /><em>with a question.</em></h2>
+              <p className="eyebrow">CHOOSE YOUR KIND OF JOURNEY</p>
+              <h2>Different ways<br /><em>to see Nepal.</em></h2>
             </div>
             <p className="section-heading-aside">
-              From destination inspiration to practical planning, explore the subjects
-              that help make a Himalayan journey easier to understand.
+              From cultural city breaks to multi-day trekking, start with the experience
+              that interests you most and explore the details.
             </p>
           </div>
         </Reveal>
         <div className="category-grid">
           {guideCategories.map((category, index) => {
-            const Icon = iconFor[category.icon];
+            const Icon = categoryIcons[index % categoryIcons.length];
             return (
               <Reveal key={category.slug} delay={index * 0.045}>
                 <Link href={category.href} className="category-card">
@@ -106,7 +88,7 @@ export function CategorySection() {
                   <span className="category-arrow"><ArrowUpRight size={17} /></span>
                 </Link>
               </Reveal>
-          );
+            );
           })}
         </div>
       </div>
@@ -114,48 +96,82 @@ export function CategorySection() {
   );
 }
 
-export function AircraftShowcase() {
-  const aircraftSection = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: aircraftSection,
-    offset: ["start end", "end start"],
-  });
-  const visualY = useTransform(scrollYProgress, [0, 1], [42, -42]);
-  const visualOpacity = useTransform(scrollYProgress, [0, 0.18, 0.82, 1], [0.72, 1, 1, 0.8]);
-
+export function FeaturedPackages() {
+  const featured = travelPackages.filter((item) => item.featured).slice(0, 6);
   return (
-    <section className="aircraft-feature section-pad" id="aircraft" ref={aircraftSection}>
-      <div className="page-container aircraft-feature-layout">
+    <section className="packages-section section-pad" id="featured-packages">
+      <div className="page-container">
         <Reveal>
-          <div className="aircraft-feature-copy">
-            <p className="eyebrow eyebrow-blue">A CLOSER LOOK AT THE EXPERIENCE</p>
-            <h2>Understand the machine.<br /><em>Respect the mountain.</em></h2>
-            <p>
-              Aircraft type, passenger configuration, operating limitations, and
-              route conditions vary by operator and flight. Use this illustrative
-              3D view as a visual introduction—not as a representation of a
-              specific company&apos;s fleet.
-            </p>
-            <Link href="/guides#safety" className="dark-text-link">Explore preparation and safety guides <ArrowUpRight size={16} /></Link>
-            <div className="aircraft-caption">
-              <span>3D VISUALISATION</span>
-              <span>ILLUSTRATIVE MODEL · NOT AN OPERATOR AIRCRAFT</span>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">START WITH A JOURNEY</p>
+              <h2>Featured <em>trips.</em></h2>
+            </div>
+            <div className="section-heading-actions">
+              <p className="section-heading-aside">Explore the trip length, destination, and travel style. Request the latest itinerary and quotation before making a decision.</p>
+              <Link href="/packages" className="dark-text-link">View all packages <ArrowUpRight size={16} /></Link>
             </div>
           </div>
         </Reveal>
-        <motion.div
-          className="aircraft-feature-visual"
-          style={reduceMotion ? undefined : { y: visualY, opacity: visualOpacity }}
-        >
-          <div className="aircraft-visual-orbit orbit-a" />
-          <div className="aircraft-visual-orbit orbit-b" />
-          <div className="aircraft-visual-label">HIMALAYAN AVIATION / 3D STUDY</div>
-          <HelicopterScene progress={scrollYProgress} />
-          <div className="aircraft-visual-footer">
-            <span>SCROLL-LINKED MODEL</span><span>ILLUSTRATIVE · DESKTOP / TOUCH</span>
-          </div>
-        </motion.div>
+        <div className="package-grid">
+          {featured.map((item, index) => (
+            <Reveal key={item.slug} delay={index * 0.04}>
+              <article className="package-card">
+                <Link href={"/packages/" + item.slug} className="package-card-image" aria-label={"View " + item.title}>
+                  <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
+                  <span className="package-category">{item.category}</span>
+                </Link>
+                <div className="package-card-body">
+                  <div className="package-meta">
+                    <span><CalendarDays size={14} /> {item.duration}</span>
+                    {item.grade && <span>{item.grade}</span>}
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <div className="package-card-bottom">
+                    <span>{item.destination}</span>
+                    <Link href={"/packages/" + item.slug} aria-label={"Explore " + item.title}><ArrowUpRight size={18} /></Link>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TrustSection() {
+  const points = [
+    ["A clear itinerary", "Understand the route, trip length, pace, and key stops before agreeing to travel."],
+    ["Inclusions and exclusions", "Know what the quotation covers and what you may need to arrange separately."],
+    ["Current prices and availability", "Confirm dates, current pricing, and availability directly before making payment."],
+    ["Written terms", "Review payment, cancellation, refund, and change conditions before you confirm."],
+  ];
+  return (
+    <section className="trust-section">
+      <div className="trust-visual">
+        <Image src={editorialImages.pokhara.src} alt={editorialImages.pokhara.alt} fill sizes="(max-width: 820px) 100vw, 50vw" />
+        <div className="trust-visual-caption"><span>TRAVEL WITH A CLEARER PICTURE</span><span>NEPAL</span></div>
+      </div>
+      <div className="trust-copy">
+        <p className="eyebrow eyebrow-blue">CONFIDENCE COMES FROM CLARITY</p>
+        <h2>Know what you are saying yes to.</h2>
+        <p className="trust-intro">
+          A trustworthy travel decision needs more than attractive photographs.
+          Before you confirm any trip, make sure the important details are clear and
+          documented.
+        </p>
+        <div className="trust-list">
+          {points.map(([title, description], index) => (
+            <div className="trust-point" key={title}>
+              <span>0{index + 1}</span>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </div>
+          ))}
+        </div>
+        <Link href="/guides" className="dark-text-link">Read our planning checklist <ArrowUpRight size={16} /></Link>
       </div>
     </section>
   );
@@ -168,18 +184,16 @@ export function EditorialSection() {
         <Reveal>
           <div className="editorial-heading">
             <div>
-              <p className="eyebrow">THE LATEST FROM THE GUIDE LIBRARY</p>
-              <h2>Stories from<br /><em>above the ordinary.</em></h2>
+              <p className="eyebrow">IDEAS FOR THE ROAD AHEAD</p>
+              <h2>Stories to help<br /><em>you explore.</em></h2>
             </div>
-            <a href="https://nepalheliservices.com/blog" target="_blank" rel="noreferrer" className="dark-text-link">
-              Visit all articles <ArrowUpRight size={16} />
-            </a>
+            <Link href="/blog" className="dark-text-link">Visit the travel journal <ArrowUpRight size={16} /></Link>
           </div>
         </Reveal>
         <div className="article-grid">
           {featuredArticles.slice(0, 3).map((article, index) => (
-            <Reveal key={article.href} delay={index * 0.08}>
-              <a href={article.href} className="article-card" target="_blank" rel="noreferrer">
+            <Reveal key={article.title} delay={index * 0.08}>
+              <Link href="/blog" className="article-card">
                 <div className="article-image">
                   <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
                   <span className="article-category">{article.category}</span>
@@ -187,8 +201,8 @@ export function EditorialSection() {
                 <div className="article-meta"><span>{article.published}</span><span>{article.readTime}</span></div>
                 <h3>{article.title}</h3>
                 <p>{article.excerpt}</p>
-                <span className="article-link">Read the story <ArrowUpRight size={15} /></span>
-              </a>
+                <span className="article-link">Explore the journal <ArrowUpRight size={15} /></span>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -197,47 +211,20 @@ export function EditorialSection() {
   );
 }
 
-export function DirectorySection() {
-  return (
-    <section className="directory-section">
-      <div className="directory-image">
-        <Image src={editorialImages.helicopterOnMountain.src} alt={editorialImages.helicopterOnMountain.alt} fill sizes="50vw" />
-      </div>
-      <div className="directory-copy">
-        <p className="eyebrow eyebrow-blue">COMPANIES & OPERATORS</p>
-        <h2>Find the right people<br /><em>to ask the right questions.</em></h2>
-        <p>
-          Explore the independent directory to find company information and contact
-          details. Listings are informational entries, not rankings, accreditation,
-          safety verification, or endorsements.
-        </p>
-        <a href="https://nepalheliservices.com/companies" target="_blank" rel="noreferrer" className="button button-dark">
-          Explore the directory <ArrowUpRight size={16} />
-        </a>
-        <span className="directory-note">Always confirm licences, insurance, current services, and flight arrangements directly with the company.</span>
-      </div>
-    </section>
-  );
-}
-
 export function ClosingSection() {
   return (
     <section className="closing-vision">
-      <Image src={editorialImages.mountainAerial.src} alt={editorialImages.mountainAerial.alt} fill sizes="100vw" className="closing-vision-image" />
+      <Image src={editorialImages.hero.src} alt={editorialImages.hero.alt} fill sizes="100vw" className="closing-vision-image" />
       <div className="closing-vision-overlay" />
       <div className="page-container closing-vision-copy">
-        <p className="eyebrow eyebrow-light">NEPAL HELI SERVICES</p>
-        <h2>Better information.<br /><em>More meaningful journeys.</em></h2>
-        <p>An independent starting point for exploring Nepal&apos;s helicopter travel landscape.</p>
+        <p className="eyebrow eyebrow-light">YOUR NEXT JOURNEY STARTS HERE</p>
+        <h2>Let's plan something<br /><em>worth remembering.</em></h2>
+        <p>Share the places you have in mind, the time you have, and the kind of experience you are looking for.</p>
         <div className="closing-actions">
-          <Link href="/guides" className="button button-blue">Explore the guides <ArrowUpRight size={16} /></Link>
-          <Link href="/about" className="closing-text-link">How the platform works <ArrowRight size={15} /></Link>
+          <Link href="/contact" className="button button-blue">Start an enquiry <ArrowUpRight size={16} /></Link>
+          <Link href="/packages" className="closing-text-link">Explore available trips <ArrowRight size={15} /></Link>
         </div>
       </div>
     </section>
   );
-}
-
-export function JourneySection() {
-  return <ScrollStory />;
 }
