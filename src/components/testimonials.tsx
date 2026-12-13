@@ -1,27 +1,25 @@
-import Image from "next/image";
-import { Star } from "lucide-react";
-import { testimonials } from "@/data/gw";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { company } from "@/data/gw";
 
 export default function Testimonials() {
   return (
-    <div className="testimonial-grid">
-      {testimonials.map((item) => (
-        <figure className="testimonial-card" key={item.name}>
-          <div className="testimonial-stars" aria-label="Five star review">
-            {[0, 1, 2, 3, 4].map((star) => <Star key={star} size={13} fill="currentColor" />)}
-          </div>
-          <blockquote className="testimonial-quote">“{item.quote}”</blockquote>
-          <figcaption className="testimonial-person">
-            <span className="testimonial-avatar">
-              <Image src={item.image} alt={item.name} fill sizes="46px" />
-            </span>
-            <span>
-              <strong>{item.name}</strong>
-              <span>{item.role}</span>
-            </span>
-          </figcaption>
-        </figure>
-      ))}
+    <div className="external-review-panel">
+      <div className="external-review-copy">
+        <span className="eyebrow">Feedback hosted elsewhere</span>
+        <h3>Read traveller comments at the original source.</h3>
+        <p>
+          Reviews should be read on the platform where they were posted. We do not
+          reproduce quotes, star ratings or review totals here.
+        </p>
+      </div>
+      <div className="external-review-actions">
+        <a href={company.reviews.google} target="_blank" rel="noreferrer">
+          Google business profile <ExternalLink size={14} />
+        </a>
+        <a href={company.reviews.tripadvisor} target="_blank" rel="noreferrer">
+          Tripadvisor profile <ArrowUpRight size={14} />
+        </a>
+      </div>
     </div>
   );
 }
