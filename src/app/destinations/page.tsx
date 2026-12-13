@@ -5,8 +5,8 @@ import { destinations, editorialImages } from "@/data/platform";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata = {
-  title: "Himalayan Destinations",
-  description: "Explore Nepal Heli Services destination guides and Himalayan travel stories.",
+  title: "Places to Explore in Nepal",
+  description: "Discover Nepal destinations for culture, trekking, nature, and adventure with Galaxy World Travels Services.",
 };
 
 export default function DestinationsPage() {
@@ -14,33 +14,33 @@ export default function DestinationsPage() {
     <main id="main-content">
       <InnerHero
         eyebrow="DESTINATIONS"
-        title="The landscape is the story."
-        description="Explore destination coverage from Nepal's Himalayan regions. These are editorial guides, not confirmations of available flights or landing permissions."
+        title="A country of many different journeys."
+        description="From the heritage streets of Kathmandu to Himalayan trails, lakeside towns, and southern lowlands, find the landscapes and experiences that interest you."
         image={editorialImages.mountainAerial}
       />
       <section className="section-pad interior-section">
         <div className="page-container">
           <div className="interior-intro">
             <span className="eyebrow">EXPLORE NEPAL</span>
-            <h2>From familiar peaks<br /><em>to quieter valleys.</em></h2>
-            <p>Explore the places currently covered by the guide library. For actual flight arrangements, routes, and operating conditions, contact an appropriate company directly.</p>
+            <h2>Find your place.<br /><em>Set your own pace.</em></h2>
+            <p>Use these destination introductions to narrow down where you would like to go. Final travel times, access, seasonal conditions, and local arrangements should be checked for your dates before confirming an itinerary.</p>
           </div>
           <div className="destination-list">
             {destinations.map((destination) => (
               <article className="destination-card" key={destination.slug}>
-                <Link className="destination-card-image" href={"/destinations/" + destination.slug} aria-label={"Read about " + destination.name}>
+                <Link className="destination-card-image" href={"/destinations/" + destination.slug} aria-label={"Explore " + destination.name}>
                   <Image src={destination.image.src} alt={destination.image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" />
                 </Link>
                 <div className="destination-card-body">
                   <span className="destination-card-meta">{destination.category} / {destination.region}</span>
                   <h2>{destination.name}</h2>
                   <p>{destination.summary}</p>
-                  <Link href={"/destinations/" + destination.slug} className="destination-card-link">Explore the guide <ArrowUpRight size={15} /></Link>
+                  <Link href={"/destinations/" + destination.slug} className="destination-card-link">Explore destination <ArrowUpRight size={15} /></Link>
                 </div>
               </article>
             ))}
           </div>
-          <p className="content-disclaimer">Photography is editorial and illustrative. An image does not represent a confirmed flight route, landing location, operator, or service.</p>
+          <p className="content-disclaimer">Destination photography is illustrative and does not guarantee a particular view, accommodation, activity, route, or seasonal condition.</p>
         </div>
       </section>
     </main>
