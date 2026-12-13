@@ -11,7 +11,6 @@ import {
   company,
   destinations,
   packages,
-  services,
   whyChooseUs,
 } from "@/data/gw";
 
