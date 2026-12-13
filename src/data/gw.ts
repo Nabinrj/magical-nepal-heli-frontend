@@ -752,4 +752,7 @@ export function getLegalPage(slug: string) {
   return legalPages.find((item) => item.slug === slug);
 }
 
-export const formatPrice = (_price: number | null) => "Request a current quote";
+export const formatPrice = (price: number | null) => {
+  void price;
+  return "Request a current quote";
+};
