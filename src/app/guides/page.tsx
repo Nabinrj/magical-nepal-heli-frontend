@@ -1,50 +1,55 @@
 import InnerHero from "@/components/inner-hero";
 import { editorialImages } from "@/data/platform";
-import { BookOpen, MountainSnow, ShieldCheck, Wallet, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarDays, ClipboardCheck, CreditCard, FileText, Luggage, MapPinned, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Travel Guides",
-  description: "Travel, cost, safety, and destination guides for helicopter journeys in Nepal.",
+  title: "Travel Planning Guides",
+  description: "Practical planning guidance for Nepal tours, trekking, and travel with Galaxy World Travels Services.",
 };
 
-const grouped = [
-  { id: "travel", title: "Travel guide", text: "Seasonality, preparation, itinerary planning, and questions to raise before contacting a travel company.", icon: BookOpen, href: "https://nepalheliservices.com/blog/best-time-for-helicopter-tours-nepal" },
-  { id: "cost", title: "Cost guide", text: "Understand the factors that influence quotations, the difference between shared and private arrangements, and what inclusions to compare.", icon: Wallet, href: "https://nepalheliservices.com/blog/everest-helicopter-tour-cost-2026" },
-  { id: "safety", title: "Safety & regulations", text: "Read general information about weather, passenger preparation, licensing questions, and the importance of confirming details with operators.", icon: ShieldCheck, href: "https://nepalheliservices.com/blog" },
+const checks = [
+  { title: "Itinerary and travel time", text: "Check each overnight stop, transfer method, realistic travel time, and what happens if a connection or road journey is delayed.", icon: MapPinned },
+  { title: "Dates and seasonal conditions", text: "Confirm the best available travel window for your destinations and ask how weather or access changes may affect the plan.", icon: CalendarDays },
+  { title: "Inclusions and exclusions", text: "Ask for a written list covering accommodation, meals, transport, guide services, entry fees, permits, and optional activities.", icon: ClipboardCheck },
+  { title: "Payment and cancellation terms", text: "Read the payment schedule, cancellation and refund conditions, amendment fees, and the legal business details on the quotation.", icon: CreditCard },
+  { title: "Insurance and personal preparation", text: "Check what travel insurance you need and whether the trip's altitude, activity level, and facilities suit your circumstances.", icon: ShieldCheck },
+  { title: "Documents and packing", text: "Confirm current entry requirements and activity-specific equipment with the relevant authorities and travel provider before departure.", icon: Luggage },
 ];
 
 export default function GuidesPage() {
   return (
     <main id="main-content">
       <InnerHero
-        eyebrow="TRAVEL GUIDES"
-        title="Better questions make better journeys."
-        description="A practical library for understanding Himalayan helicopter travel, from destination research and costs to preparation and regulation."
-        image={editorialImages.helicopterFlight}
+        eyebrow="TRAVEL PLANNING"
+        title="Good journeys begin with good questions."
+        description="A useful trip plan should make the important details visible before you commit: route, time, inclusions, current costs, and the terms that apply."
+        image={editorialImages.pokhara}
       />
       <section className="section-pad interior-section">
         <div className="page-container">
           <div className="interior-intro">
-            <span className="eyebrow">KNOW BEFORE YOU GO</span>
-            <h2>Start informed.<br /><em>Then speak to the operator.</em></h2>
-            <p>Use these guides as background information. Operational and regulatory details change; confirm the current requirements with the relevant authorities and operator.</p>
+            <span className="eyebrow">BEFORE YOU CONFIRM</span>
+            <h2>Clarity is part<br /><em>of the experience.</em></h2>
+            <p>Use this checklist when comparing journeys or reviewing a quotation. It is general planning guidance, not a substitute for current advice from the relevant authorities, insurer, or service provider.</p>
           </div>
           <div className="topic-grid">
-            {grouped.map((item) => {
+            {checks.map((item, index) => {
               const Icon = item.icon;
               return (
-                <article className="topic-card" key={item.id} id={item.id}>
+                <article className="topic-card" key={item.title}>
                   <Icon size={25} strokeWidth={1.5} />
+                  <span className="destination-card-meta">0{index + 1} / CHECK</span>
                   <h2>{item.title}</h2>
                   <p>{item.text}</p>
-                  <a className="destination-card-link" href={item.href} target="_blank" rel="noreferrer">Explore articles <ArrowUpRight size={14} /></a>
                 </article>
               );
             })}
           </div>
-          <div style={{ marginTop: 35 }}>
-            <Link href="/destinations" className="dark-text-link"><MountainSnow size={17} /> Browse destination guides</Link>
+          <div className="note-box">Do not pay based only on a social-media message or an informal estimate. Confirm the responsible business, final itinerary, full quotation, payment beneficiary, and applicable terms through an independently verified company contact channel.</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 22, marginTop: 30 }}>
+            <Link href="/packages" className="dark-text-link">Compare journeys <ArrowUpRight size={15} /></Link>
+            <Link href="/faq" className="dark-text-link"><FileText size={15} /> Read common questions</Link>
           </div>
         </div>
       </section>
