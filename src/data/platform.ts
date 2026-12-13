@@ -275,6 +275,33 @@ export const travelPackages: TravelPackage[] = [
     summary: "A short cultural escape combining Kathmandu Valley discovery with a hilltop stay near Nagarkot.",
     image: editorialImages.kathmandu,
   },
+  {
+    slug: "chitwan-jungle-safari",
+    title: "Chitwan Jungle Safari",
+    duration: "3 days",
+    category: "Tour",
+    destination: "Chitwan",
+    summary: "A short nature-focused stay in Nepal's southern lowlands, with the final itinerary and activities confirmed for your dates.",
+    image: editorialImages.chitwan,
+  },
+  {
+    slug: "muktinath-tour",
+    title: "Muktinath Tour",
+    duration: "5 days",
+    category: "Tour",
+    destination: "Mustang",
+    summary: "A multi-day journey to the Mustang region. Confirm the route, transport, accommodation, access conditions, and current arrangements before booking.",
+    image: editorialImages.mountainAerial,
+  },
+  {
+    slug: "kathmandu-city-tour",
+    title: "Kathmandu City Tour",
+    duration: "1 day",
+    category: "Tour",
+    destination: "Kathmandu Valley",
+    summary: "A compact introduction to Kathmandu Valley heritage and culture, with the actual sightseeing order confirmed in the itinerary.",
+    image: editorialImages.kathmandu,
+  },
 ];
 
 export type Article = {
