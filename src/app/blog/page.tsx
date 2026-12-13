@@ -1,32 +1,33 @@
 import Image from "next/image";
+import Link from "next/link";
 import InnerHero from "@/components/inner-hero";
 import { editorialImages, featuredArticles } from "@/data/platform";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata = {
-  title: "News & Articles",
-  description: "The latest helicopter travel stories, guides, cost information, and updates from Nepal Heli Services.",
+  title: "Travel Journal",
+  description: "Travel ideas, destination features, and trekking inspiration from Galaxy World Travels Services.",
 };
 
 export default function BlogPage() {
   return (
     <main id="main-content">
       <InnerHero
-        eyebrow="NEWS & ARTICLES"
-        title="Stories from above the ordinary."
-        description="Explore published destination features, practical travel guides, cost explainers, and Himalayan aviation updates."
-        image={editorialImages.mountainAerial}
+        eyebrow="TRAVEL JOURNAL"
+        title="A little inspiration for the road ahead."
+        description="Explore destination ideas, trekking features, and stories that can help you shape a Nepal journey around the experiences you value."
+        image={editorialImages.annapurnaAerial}
       />
       <section className="section-pad interior-section">
         <div className="page-container">
           <div className="interior-intro">
-            <span className="eyebrow">THE GUIDE LIBRARY</span>
-            <h2>Read widely.<br /><em>Plan with context.</em></h2>
-            <p>Article dates and titles below reflect the public Nepal Heli Services article index checked during this update. Follow the source links to read the full articles on the main website.</p>
+            <span className="eyebrow">FROM THE JOURNAL ARCHIVE</span>
+            <h2>Read widely.<br /><em>Explore thoughtfully.</em></h2>
+            <p>These article titles and publication dates are carried over from the existing Galaxy World travel content. Older articles should be reviewed for current prices, access conditions, permits, and seasonal information before being relied on for trip planning.</p>
           </div>
           <div className="article-list">
             {featuredArticles.map((article) => (
-              <a href={article.href} className="article-list-card" key={article.href} target="_blank" rel="noreferrer">
+              <article className="article-list-card" key={article.title}>
                 <div className="article-list-image">
                   <Image src={article.image.src} alt={article.image.alt} fill sizes="(max-width: 700px) 35vw, 150px" />
                 </div>
@@ -34,11 +35,12 @@ export default function BlogPage() {
                   <small>{article.category} · {article.published}</small>
                   <h2>{article.title}</h2>
                   <p>{article.excerpt}</p>
-                  <span className="destination-card-link">Read article <ArrowUpRight size={13} /></span>
+                  <Link href="/contact" className="destination-card-link">Ask about this journey <ArrowUpRight size={13} /></Link>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
+          <p className="content-disclaimer">The journal preview does not reproduce full articles. Article dates are shown as recorded in the existing content source and have not been refreshed.</p>
         </div>
       </section>
     </main>
