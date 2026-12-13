@@ -9,30 +9,30 @@ const steps = [
   {
     number: "01",
     kicker: "DISCOVER",
-    title: "Find the place that moves you.",
-    body: "Explore destination stories across Nepal, from the Khumbu and Annapurna to quieter corners of the Himalayan landscape.",
-    image: editorialImages.hero,
-    imageLabel: "Himalayan peaks at first light",
+    title: "Find the places that speak to you.",
+    body: "Start with the kind of journey you want: historic cities, mountain scenery, lakeside stays, wildlife, or a mix of experiences.",
+    image: editorialImages.kathmandu,
+    imageLabel: "Culture and heritage in Kathmandu",
   },
   {
     number: "02",
-    kicker: "UNDERSTAND",
-    title: "Know what matters before you go.",
-    body: "Read practical guides about seasons, costs, preparation, weather, and the questions worth asking before contacting an operator.",
-    image: editorialImages.helicopterFlight,
-    imageLabel: "A helicopter above the mountain landscape",
+    kicker: "PLAN",
+    title: "Understand the details before you decide.",
+    body: "Review the route, duration, travel pace, inclusions, exclusions, and practical requirements before confirming a trip.",
+    image: editorialImages.pokhara,
+    imageLabel: "A slower moment beside Phewa Lake",
   },
   {
     number: "03",
-    kicker: "EXPLORE",
-    title: "Make informed connections.",
-    body: "Explore neutral directory information and contact listed companies directly to confirm their licences, services, prices, and current arrangements.",
-    image: editorialImages.helicopterOnMountain,
-    imageLabel: "Helicopter photographed in Nepal",
+    kicker: "EXPERIENCE",
+    title: "Travel with a clearer picture.",
+    body: "Keep your itinerary and agreed arrangements together, and know who to contact when you need an update.",
+    image: editorialImages.chitwan,
+    imageLabel: "Nature and wildlife in Chitwan",
   },
 ];
 
-export default function ScrollStory() {
+export default function JourneySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -47,41 +47,37 @@ export default function ScrollStory() {
   const textTwo = useTransform(scrollYProgress, [0.27, 0.36, 0.61, 0.69], [0, 1, 1, 0]);
   const textThree = useTransform(scrollYProgress, [0.64, 0.73, 1], [0, 1, 1]);
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
-  const textOneY = useTransform(scrollYProgress, [0, 0.3], [0, -12]);
-  const textTwoY = useTransform(scrollYProgress, [0.28, 0.7], [22, -8]);
-  const textThreeY = useTransform(scrollYProgress, [0.65, 1], [22, 0]);
 
   return (
-    <section className="journey-scroll" id="journey" ref={sectionRef} aria-label="Discover, understand, and explore">
+    <section className="journey-scroll" id="journey" ref={sectionRef} aria-label="Discover, plan, and experience">
       <div className="journey-sticky">
         <div className="page-container journey-layout">
           <div className="journey-copy">
-            <div className="section-kicker"><span>01</span> A CLEARER WAY TO EXPLORE</div>
+            <div className="section-kicker"><span>01</span> A THOUGHTFUL WAY TO TRAVEL</div>
             <div className="journey-text-stack">
-              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textOne, y: textOneY }}>
+              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textOne }}>
                 <span className="step-label">01 / DISCOVER</span>
-                <h2>Find the place<br /><em>that moves you.</em></h2>
+                <h2>Find the places<br /><em>that speak to you.</em></h2>
                 <p>{steps[0].body}</p>
               </motion.article>
-              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textTwo, y: textTwoY }}>
-                <span className="step-label">02 / UNDERSTAND</span>
-                <h2>Know what matters<br /><em>before you go.</em></h2>
+              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textTwo }}>
+                <span className="step-label">02 / PLAN</span>
+                <h2>Know the details<br /><em>before you decide.</em></h2>
                 <p>{steps[1].body}</p>
               </motion.article>
-              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textThree, y: textThreeY }}>
-                <span className="step-label">03 / EXPLORE</span>
-                <h2>Make informed<br /><em>connections.</em></h2>
+              <motion.article className="journey-step" style={reduceMotion ? undefined : { opacity: textThree }}>
+                <span className="step-label">03 / EXPERIENCE</span>
+                <h2>Travel with a<br /><em>clearer picture.</em></h2>
                 <p>{steps[2].body}</p>
               </motion.article>
             </div>
             <div className="journey-footer">
-              <span>DESTINATIONS / KNOWLEDGE / DISCOVERY</span>
+              <span>IDEAS / DETAILS / EXPERIENCES</span>
               <motion.div className="journey-progress-track">
                 <motion.span style={{ scaleX: reduceMotion ? 1 : scrollYProgress }} />
               </motion.div>
             </div>
           </div>
-
           <div className="journey-visual">
             <motion.div className="journey-image-layer" style={reduceMotion ? undefined : { opacity: imageOne, scale: imageScale }}>
               <Image src={steps[0].image.src} alt={steps[0].image.alt} fill sizes="(max-width: 900px) 100vw, 52vw" />
@@ -95,11 +91,10 @@ export default function ScrollStory() {
               <Image src={steps[2].image.src} alt={steps[2].image.alt} fill sizes="(max-width: 900px) 100vw, 52vw" />
               <span className="journey-image-label">{steps[2].imageLabel}</span>
             </motion.div>
-            <div className="journey-image-index"><span>NEPAL</span><span>HIMALAYAN REGION</span></div>
+            <div className="journey-image-index"><span>GALAXY WORLD</span><span>TRAVEL STORIES</span></div>
           </div>
         </div>
       </div>
-
       <div className="journey-mobile page-container">
         {steps.map((step) => (
           <article className="journey-mobile-step" key={step.number}>
