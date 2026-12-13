@@ -10,12 +10,7 @@ const WorldScene = dynamic(() => import("@/components/world/world-scene"), { ssr
 export default function WorldStage() {
   const reduceMotion = useReducedMotion() ?? false;
   const progress = useMotionValue(0);
-  const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(true);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -39,7 +34,7 @@ export default function WorldStage() {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    update();
+    frame = window.requestAnimationFrame(update);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
@@ -65,7 +60,7 @@ export default function WorldStage() {
           opacity="0.8"
         />
       </svg>
-      {mounted && active && (
+      {active && (
         <Canvas
           camera={{ position: [0, 6.4, 26], fov: 42, near: 0.1, far: 160 }}
           dpr={[1, 1.5]}
