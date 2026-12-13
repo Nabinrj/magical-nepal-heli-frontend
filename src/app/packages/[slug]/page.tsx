@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import InnerHero from "@/components/inner-hero";
-import TripEnquiryForm from "@/components/trip-enquiry-form";
-import { editorialImages, travelPackages } from "@/data/platform";
+import { travelPackages } from "@/data/platform";
 import { ArrowLeft, CalendarDays, MapPin, Mountain } from "lucide-react";
 
 type Props = { params: Promise<{ slug: string }> };
