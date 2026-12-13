@@ -41,7 +41,7 @@ export default function SiteHeader() {
         <div className="header-utility">
           <div className="page-container header-utility-inner">
             <span className="header-tagline">
-              {company.yearsOfExperience} years of crafting Himalayan journeys
+              Travel planning from Thamel, Kathmandu
             </span>
             <div className="header-utility-links">
               <a href={`tel:${company.phones[0].replace(/\s/g, "")}`}>
@@ -69,7 +69,7 @@ export default function SiteHeader() {
             </div>
 
             <div className="header-main-actions">
-              <Link href="/login" className="header-btn header-btn-ghost">Login</Link>
+              <> </>
               <Link href="/plan-your-trip" className="header-btn header-btn-solid">
                 Plan your trip <ArrowUpRight size={15} />
               </Link>
