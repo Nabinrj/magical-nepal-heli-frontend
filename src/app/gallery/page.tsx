@@ -1,6 +1,6 @@
 import Image from "next/image";
 import InnerHero from "@/components/inner-hero";
-import { destinations, editorialImages } from "@/data/platform";
+import { editorialImages } from "@/data/platform";
 
 export const metadata = {
   title: "Nepal Travel Gallery",
