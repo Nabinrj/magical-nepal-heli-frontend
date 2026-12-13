@@ -1,34 +1,41 @@
 import InnerHero from "@/components/inner-hero";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { editorialImages, platformFacts } from "@/data/platform";
+import TripEnquiryForm from "@/components/trip-enquiry-form";
+import { editorialImages } from "@/data/platform";
 
 export const metadata = {
-  title: "Contact Nepal Heli Services",
-  description: "Contact Nepal Heli Services about the independent information platform and company directory.",
+  title: "Contact Galaxy World Travels Services",
+  description: "Send a travel enquiry to Galaxy World Travels Services.",
 };
 
-export default function ContactPage() {
+type Props = { searchParams?: Promise<{ trip?: string }> };
+
+export default async function ContactPage({ searchParams }: Props) {
+  const params = searchParams ? await searchParams : {};
+  const selectedPackage = params.trip
+    ? params.trip.replaceAll("-", " ")
+    : "";
+
   return (
     <main id="main-content">
       <InnerHero
-        eyebrow="CONTACT"
-        title="Start a conversation."
-        description="For questions about the information platform, directory listings, or editorial contributions, use the published contact details."
-        image={editorialImages.helicopterOnMountain}
+        eyebrow="START A CONVERSATION"
+        title="Tell us what kind of journey you have in mind."
+        description="Share your destination ideas, dates, group size, and travel preferences. Use the form preview to organize your enquiry."
+        image={editorialImages.kathmandu}
       />
       <section className="section-pad interior-section">
         <div className="page-container contact-grid">
           <div className="contact-intro">
-            <span className="eyebrow">NEPAL HELI SERVICES</span>
-            <h2>We’re here to help you find the right information.</h2>
-            <p>For an actual helicopter booking, pricing, permits, or flight arrangements, contact the relevant listed operator or travel company directly.</p>
+            <span className="eyebrow">PLAN WITH CLARITY</span>
+            <h2>Good travel planning begins with a useful conversation.</h2>
+            <p>Tell us what matters to you: where you want to go, how long you have, who is travelling, and what kind of experience you prefer.</p>
+            <p>Before you confirm any trip, ask for a written itinerary, current quotation, inclusions and exclusions, payment schedule, and cancellation terms.</p>
+            <div className="note-box">The current frontend preview does not publish direct phone or email details because the public website currently displays placeholder contact information. Approved company contact channels must be inserted before launch.</div>
           </div>
           <div className="contact-panel">
-            <h2>Platform contact</h2>
-            <p>Published contact information on the main Nepal Heli Services website:</p>
-            <a className="contact-link" href={"mailto:" + platformFacts.email}><Mail size={17} /> {platformFacts.email} <ArrowUpRight size={14} /></a>
-            <div className="contact-link"><MapPin size={17} /> {platformFacts.location}</div>
-            <div className="note-box">Nepal Heli Services does not operate aircraft or accept flight bookings. Booking enquiries should go directly to a relevant company listed in the directory.</div>
+            <h2>Travel enquiry</h2>
+            <p>Complete the fields below to preview the enquiry flow.</p>
+            <TripEnquiryForm defaultTrip={selectedPackage} />
           </div>
         </div>
       </section>
